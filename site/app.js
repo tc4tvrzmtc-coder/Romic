@@ -167,6 +167,9 @@ function renderSaleBanner() {
 }
 function currentFaqs() {
   return HOME_LOCALE[language].faqs.map((entry, index) => {
+    if (index === 0 && orderEndpoint()) return [entry[0], isHebrew
+      ? 'הוסיפי תיקים לסל, בחרי משלוח או איסוף ומלאי את הפרטים. לפני המעבר ל־bit יוצגו הסכום ומספר ההזמנה.'
+      : 'Add bags to your cart, choose delivery or pickup, and enter your details. Your total and order number appear before you open bit.'];
     if (index === 5) return [entry[0], isHebrew ? 'משלוח בישראל ₪30; חינם בהזמנה מעל ₪500 לאחר הנחות. איסוף עצמי מגבעתיים ללא עלות.' : 'Israel delivery is ₪30, free on orders over ₪500 after discounts. Free pickup in Givatayim.'];
     if (index !== 6) return entry;
     if (blackIsActive()) return [isHebrew ? 'מה כולל מבצע BLACK FRIDAY?' : 'What’s included in BLACK FRIDAY?', novemberTerms()];
@@ -468,6 +471,101 @@ function makeWhatsappMessage(products, couponApplied = activeCoupon(), method = 
   return `${intro}\n${lines.join('\n')}${offer}\n${receiving}\n${copy.total}: ${formatPrice(totals.total)}`;
 }
 
+function orderEndpoint() {
+  return document.querySelector('meta[name="romic-order-endpoint"]')?.content;
+}
+
+const bitPaymentUrl = 'https://www.bitpay.co.il/app/me/D326A0C0-55C2-ACAE-4AD2-280B065A8291F30A';
+
+function checkoutMarkup(method, total) {
+  const tr = (he, en) => isHebrew ? he : en;
+  const field = (name, label, attrs) => `<label>${label}<input name="${name}" ${attrs}></label>`;
+  const deliveryFields = method === 'delivery' ? `
+    ${field('city', tr('יישוב', 'City'), 'required autocomplete="address-level2" maxlength="100"')}
+    ${field('street', tr('רחוב', 'Street'), 'required autocomplete="address-line1" maxlength="120"')}
+    ${field('house', tr('מספר בית', 'House number'), 'required maxlength="20"')}
+    <div class="checkout-address-details">
+      ${field('apartment', tr('דירה', 'Apartment'), 'maxlength="20"')}
+      ${field('floor', tr('קומה', 'Floor'), 'maxlength="20"')}
+      ${field('entrance', tr('כניסה', 'Entrance'), `maxlength="20" placeholder="${tr('למשל, ב׳', 'e.g. B')}"`)}
+    </div>
+    <label>${tr('הערות לשליח (רשות)', 'Delivery notes (optional)')}<textarea name="deliveryNotes" maxlength="400" placeholder="${tr('למשל, קוד כניסה או להתקשר כשמגיעים', 'e.g. entry code or call on arrival')}"></textarea></label>` : '';
+  return `<form class="cart-checkout" data-checkout hidden>
+    <details><summary>${tr('רוצה להוסיף משהו לתיק?', 'Want to add something to your bag?')}</summary>
+      <label>${tr('איזו תוספת תרצי? (רשות)', 'What would you like to add? (optional)')}
+        <textarea name="extras" maxlength="400" placeholder="${tr('למשל, שרשרת ארוכה', 'e.g. a longer chain')}"></textarea>
+      </label><small>${tr('רומי תחזור אלייך לגבי הבקשה.', 'Romi will get back to you about your request.')}</small>
+    </details>
+    ${field('fullName', tr('שם מלא', 'Full name'), 'required autocomplete="name" maxlength="120" aria-describedby="checkout-gift"')}
+    <small id="checkout-gift">${tr('אם זו מתנה, הזיני את שם מי שיקבל את החבילה.', 'If this is a gift, enter the recipient’s name.')}</small>
+    ${field('phone', tr('טלפון נייד', 'Mobile phone'), 'required type="tel" dir="ltr" autocomplete="tel" maxlength="25"')}
+    ${field('email', tr('אימייל', 'Email'), 'required type="email" dir="ltr" autocomplete="email" maxlength="254"')}
+    ${deliveryFields}
+    <small><a href="privacy.html">${tr('איך נשמרים פרטי ההזמנה?', 'How are your order details handled?')}</a></small>
+    <strong>${tr('סה״כ לתשלום', 'Total to pay')} · ${formatPrice(total)}</strong>
+    <button class="button" type="submit">${tr('המשך לתשלום ב־bit', 'Continue to bit')}</button>
+    <p data-checkout-status role="status" aria-live="polite"></p>
+  </form>`;
+}
+
+function initCheckout(body, endpoint, products, coupon, method, total) {
+  const form = body.querySelector('[data-checkout]');
+  const open = body.querySelector('[data-open-checkout]');
+  const status = form.querySelector('[data-checkout-status]');
+  const submit = form.querySelector('button[type=submit]');
+  let requestBody;
+  let orderKey;
+  open.addEventListener('click', () => {
+    form.hidden = false;
+    open.hidden = true;
+    form.elements.fullName.focus();
+  });
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    const details = Object.fromEntries([...new FormData(form)].map(([key, value]) => [key, value.trim()]));
+    if (['fullName', 'phone', 'email', ...(method === 'delivery' ? ['city', 'street', 'house'] : [])].some(key => !details[key])) {
+      status.textContent = isHebrew ? 'מלאי את כל שדות החובה.' : 'Complete all required fields.';
+      return;
+    }
+    const payload = JSON.stringify({ details, productIds: products.map(product => product.id), method, language, coupon: coupon?.code, expectedTotal: total });
+    if (payload !== requestBody) {
+      requestBody = payload;
+      orderKey = crypto.randomUUID();
+    }
+    submit.disabled = true;
+    try {
+      const response = await fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ...JSON.parse(requestBody), orderKey })
+      });
+      if (!response.ok) throw new Error('Order request failed');
+      const order = await response.json();
+      if (!order.id || Math.round(order.total * 100) !== Math.round(total * 100) || !['pending_payment', 'paid'].includes(order.status)) throw new Error('Order confirmation did not match');
+      const reference = document.createElement('p');
+      reference.textContent = isHebrew ? `מספר הזמנה: ${order.id} · לתשלום: ${formatPrice(order.total)}` : `Order ${order.id} · Total: ${formatPrice(order.total)}`;
+      const pay = document.createElement('a');
+      pay.href = bitPaymentUrl;
+      pay.className = 'button';
+      pay.textContent = isHebrew ? 'פתיחת bit' : 'Open bit';
+      const instruction = document.createElement('p');
+      instruction.textContent = isHebrew ? 'הזיני את הסכום ב־bit וצייני את מספר ההזמנה בהערת ההעברה.' : 'Enter the total in bit and add the order number to the payment note.';
+      form.querySelectorAll('input, textarea, button').forEach(field => { field.disabled = true; });
+      if (order.status === 'paid') {
+        status.textContent = isHebrew ? `הזמנה ${order.id} כבר שולמה.` : `Order ${order.id} is already paid.`;
+        return;
+      }
+      const pending = document.createElement('p');
+      pending.textContent = isHebrew ? 'ההזמנה נשמרה וממתינה לתשלום.' : 'Your order is saved and awaiting payment.';
+      status.replaceChildren(pending, reference, instruction, pay);
+      pay.focus();
+    } catch {
+      status.textContent = isHebrew ? 'לא הצלחנו לאשר את ההזמנה. נסי שוב.' : 'We could not confirm your order. Please try again.';
+      submit.disabled = false;
+    }
+  });
+}
+
 let cartReturnFocus;
 function openCart() {
   const dialog = document.querySelector('[data-cart-dialog]');
@@ -491,8 +589,13 @@ function renderCartContents() {
   const statusText = applied?.automatic ? couponLabel(applied) : applied ? (isHebrew ? `הקוד הופעל · ${applied.percent}% הנחה${applied.custom ? ' על הקולקציה ועל עיצוב אישי' : ' על הקולקציה'}` : `${applied.percent}% applied to ${applied.custom ? 'collection and custom designs' : 'the collection'}`) : '';
   const couponMarkup = `${novemberIsActive() ? `<details class="sale-coupon-details" ${applied && !applied.automatic ? 'open' : ''}><summary>${isHebrew ? 'יש לך קוד קופון?' : 'Have a coupon code?'}</summary>` : ''}<div class="cart-coupon"><label for="cart-coupon-code">${copy.couponLabel}</label><div><input id="cart-coupon-code" type="text" value="${escapedDraft}" placeholder="${copy.couponPlaceholder}" autocomplete="off" autocapitalize="characters" dir="ltr" aria-describedby="cart-coupon-status"><button type="button" data-apply-coupon>${copy.applyCoupon}</button></div><span id="cart-coupon-status" data-coupon-status role="status" aria-live="polite">${statusText}</span>${applied && !applied.automatic ? `<button class="coupon-remove" type="button" data-remove-coupon>${isHebrew ? 'הסירי את ההטבה' : 'Remove offer'}</button>` : ''}</div>${novemberIsActive() ? '</details>' : ''}`;
   const emptyMarkup = `<div class="cart-empty"><p>${copy.bagEmpty}</p><button class="button" type="button" data-cart-continue>${copy.keepBrowsing}</button></div>`;
-  const totalsMarkup = `<fieldset class="cart-delivery"><legend>${copy.receiving}</legend><div class="cart-delivery-options">${['pickup','delivery'].map(value => `<label><input type="radio" name="cart-delivery" value="${value}" ${method === value ? 'checked' : ''}><span>${value === 'delivery' ? copy.delivery : copy.pickup}<strong>${value === 'delivery' ? (Date.now() >= blackStartsAt && subtotal - discountAmount > 500 ? copy.free : formatPrice(deliveryPrice)) : copy.free}</strong></span></label>`).join('')}</div></fieldset><dl class="cart-totals" aria-live="polite" aria-atomic="true"><div><dt>${copy.subtotal}</dt><dd>${formatPrice(subtotal)}</dd></div>${discountAmount ? `<div><dt>${couponLabel(applied)}</dt><dd>−${formatPrice(discountAmount)}</dd></div>` : ''}<div><dt>${method === 'pickup' ? copy.pickup : copy.shipping}</dt><dd>${shipping ? formatPrice(shipping) : copy.free}</dd></div><div class="cart-total"><dt>${copy.total}</dt><dd>${formatPrice(total)}</dd></div></dl><a class="button cart-whatsapp" href="${whatsappUrl(makeWhatsappMessage(products, applied, method))}" target="_blank" rel="external noopener" aria-label="${copy.whatsapp} — ${copy.openWhatsapp}">${icon('whatsapp')} ${copy.whatsapp}</a><p class="cart-terms">${novemberIsActive() ? novemberTerms() : applied?.code === promoCode ? copy.promoMessage : ''} <a href="terms.html">${copy.terms}</a></p>`;
+  const checkoutEndpoint = orderEndpoint();
+  const checkoutAction = checkoutEndpoint
+    ? `<button type="button" class="button" data-open-checkout>${isHebrew ? 'לפרטי ההזמנה' : 'Order details'}</button>${checkoutMarkup(method, total)}`
+    : `<a class="button cart-whatsapp" href="${whatsappUrl(makeWhatsappMessage(products, applied, method))}" target="_blank" rel="external noopener" aria-label="${copy.whatsapp} — ${copy.openWhatsapp}">${icon('whatsapp')} ${copy.whatsapp}</a>`;
+  const totalsMarkup = `<fieldset class="cart-delivery"><legend>${copy.receiving}</legend><div class="cart-delivery-options">${['pickup','delivery'].map(value => `<label><input type="radio" name="cart-delivery" value="${value}" ${method === value ? 'checked' : ''}><span>${value === 'delivery' ? copy.delivery : copy.pickup}<strong>${value === 'delivery' ? (Date.now() >= blackStartsAt && subtotal - discountAmount > 500 ? copy.free : formatPrice(deliveryPrice)) : copy.free}</strong></span></label>`).join('')}</div></fieldset><dl class="cart-totals" aria-live="polite" aria-atomic="true"><div><dt>${copy.subtotal}</dt><dd>${formatPrice(subtotal)}</dd></div>${discountAmount ? `<div><dt>${couponLabel(applied)}</dt><dd>−${formatPrice(discountAmount)}</dd></div>` : ''}<div><dt>${method === 'pickup' ? copy.pickup : copy.shipping}</dt><dd>${shipping ? formatPrice(shipping) : copy.free}</dd></div><div class="cart-total"><dt>${copy.total}</dt><dd>${formatPrice(total)}</dd></div></dl>${checkoutAction}<p class="cart-terms">${novemberIsActive() ? novemberTerms() : applied?.code === promoCode ? copy.promoMessage : ''} <a href="terms.html">${copy.terms}</a></p>`;
   body.innerHTML = (products.length ? `<div class="cart-lines">${items}</div>` : emptyMarkup) + couponMarkup + (products.length ? totalsMarkup : '');
+  if (checkoutEndpoint && products.length) initCheckout(body, checkoutEndpoint, products, applied, method, total);
   body.querySelectorAll('input[name=cart-delivery]').forEach(input => input.addEventListener('change', () => {
     if (!input.checked) return;
     selectedDeliveryMethod = input.value;
