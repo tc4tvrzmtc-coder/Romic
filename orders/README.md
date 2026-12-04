@@ -1,5 +1,13 @@
 # ROMIC orders
 
+## Production deployment
+
+The deployed service at `https://romic-orders.ad-st.chatgpt.site` uses Sites-hosted storage and ChatGPT sign-in. The checkout API is public and accepts requests from the ROMIC storefront. The dashboard and status updates require one of the two approved personal accounts. GitHub Pages uses the production endpoint by default on deployment. Set `ROMIC_ORDER_ENDPOINT` to `disabled` and redeploy if checkout needs to be switched off.
+
+## Alternate Worker deployment
+
+The remaining instructions describe the standalone Cloudflare configuration in this repository.
+
 GitHub Pages continues to serve the storefront. The Worker accepts checkout submissions at `/api/orders`. The private dashboard is at `/orders` and allows Romi to record payments after checking bit. There are no customer notifications. Order details are stored in D1.
 
 ## Deploy

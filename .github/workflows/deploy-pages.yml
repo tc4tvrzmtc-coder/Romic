@@ -33,7 +33,7 @@ jobs:
         run: npm ci --ignore-scripts
       - name: Build and validate product images
         env:
-          ROMIC_ORDER_ENDPOINT: ${{ vars.ROMIC_ORDER_ENDPOINT }}
+          ROMIC_ORDER_ENDPOINT: ${{ vars.ROMIC_ORDER_ENDPOINT || 'https://romic-orders.ad-st.chatgpt.site/api/orders' }}
         run: |
           node --test scripts/*.test.mjs
           npm run build

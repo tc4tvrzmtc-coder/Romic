@@ -159,7 +159,7 @@ for (const product of products) for (const [folder, width] of Object.entries(pol
   await canvas.webp({ quality: 84, effort: 4 }).toFile(derivative);
   await validate(derivative, width, width * 5 / 4);
 }
-const orderEndpoint = process.env.ROMIC_ORDER_ENDPOINT || '';
+const orderEndpoint = process.env.ROMIC_ORDER_ENDPOINT === 'disabled' ? '' : process.env.ROMIC_ORDER_ENDPOINT || '';
 if (orderEndpoint && !/^https:\/\/[a-z0-9.-]+\/api\/orders$/.test(orderEndpoint)) {
   throw new Error('ROMIC_ORDER_ENDPOINT must be an HTTPS /api/orders URL');
 }
