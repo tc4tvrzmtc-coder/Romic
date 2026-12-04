@@ -32,6 +32,8 @@ jobs:
       - name: Install pinned image tools
         run: npm ci --ignore-scripts
       - name: Build and validate product images
+        env:
+          ROMIC_ORDER_ENDPOINT: ${{ vars.ROMIC_ORDER_ENDPOINT }}
         run: |
           node --test scripts/*.test.mjs
           npm run build

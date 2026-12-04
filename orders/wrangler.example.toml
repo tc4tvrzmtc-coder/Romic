@@ -1,0 +1,19 @@
+name = "romic-orders"
+main = "worker.mjs"
+compatibility_date = "2026-12-04"
+workers_dev = true
+preview_urls = false
+
+[[rules]]
+type = "Text"
+globs = ["**/site/data.js"]
+fallthrough = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "romic-orders"
+database_id = "REPLACE_WITH_DATABASE_ID"
+
+[vars]
+ACCESS_ISSUER = "https://REPLACE_WITH_TEAM.cloudflareaccess.com"
+ACCESS_AUDIENCE = "REPLACE_WITH_ACCESS_APPLICATION_AUDIENCE"

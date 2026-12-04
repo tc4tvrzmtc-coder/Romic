@@ -159,10 +159,14 @@ for (const product of products) for (const [folder, width] of Object.entries(pol
   await canvas.webp({ quality: 84, effort: 4 }).toFile(derivative);
   await validate(derivative, width, width * 5 / 4);
 }
+const orderEndpoint = process.env.ROMIC_ORDER_ENDPOINT || '';
+if (orderEndpoint && !/^https:\/\/[a-z0-9.-]+\/api\/orders$/.test(orderEndpoint)) {
+  throw new Error('ROMIC_ORDER_ENDPOINT must be an HTTPS /api/orders URL');
+}
 // Publish information pages before JavaScript loads, including the accessibility statement.
 const documentSource = await fs.readFile(path.join(site,'documents.js'),'utf8').catch(()=>null);
 if (documentSource) for (const language of ['he','en']) {
-  const documents = vm.runInNewContext(documentSource + `;getDocuments('${language}')`);
+  const documents = vm.runInNewContext(documentSource + `;getDocuments('${language}', ${Boolean(orderEndpoint)})`);
   for (const type of ['privacy','accessibility','terms']) {
     const file = path.join(output,language,`${type}.html`);
     let html;try { html=await fs.readFile(file,'utf8'); } catch(error) { if(error.code==='ENOENT')continue;throw error; }
@@ -249,6 +253,17 @@ for (const language of ['he','en']) {
 }
 const sitemapUrls = ['https://romic.co.il/','https://romic.co.il/en/','https://romic.co.il/he/', ...productSharePages];
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemapUrls.map(url => `  <url><loc>${url}</loc></url>`).join('\n')}\n</urlset>\n`;
+if (orderEndpoint) {
+  for (const language of ['he', 'en']) {
+    const directory = path.join(output, language);
+    for (const filename of await fs.readdir(directory)) {
+      if (!filename.endsWith('.html')) continue;
+      const file = path.join(directory, filename);
+      const html = await fs.readFile(file, 'utf8');
+      await fs.writeFile(file, html.replace('<head>', `<head><meta name="romic-order-endpoint" content="${orderEndpoint}">`));
+    }
+  }
+}
 await fs.writeFile(path.join(output, 'sitemap.xml'), sitemap);
 
 const installGoogleTagManager = async dir => {

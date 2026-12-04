@@ -827,3 +827,39 @@ html[lang=en] .collection .product-card-color{direction:ltr}
  .product-gallery .cloud-colors{position:sticky;top:0;z-index:25;background:var(--paper);padding-block:8px;border-bottom:1px solid var(--line)}
  .product-gallery .cloud-colors>div{gap:6px}.product-gallery .cloud-colors .cloud-swatch{flex-basis:48px;width:48px;height:48px}
 }
+
+.cart-checkout:not([hidden]) {
+  display: grid;
+  gap: 0.8rem;
+}
+
+.cart-checkout label {
+  display: grid;
+  gap: 0.3rem;
+}
+
+.cart-checkout input,
+.cart-checkout textarea {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  font: inherit;
+  padding: 0.6rem;
+}
+
+.cart-checkout textarea {
+  min-height: 3.5rem;
+  resize: vertical;
+}
+
+.cart-checkout input::placeholder,
+.cart-checkout textarea::placeholder {
+  color: #666;
+  opacity: 1;
+}
+
+.checkout-address-details {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+}
