@@ -25,31 +25,31 @@ const COPY = {
   en: {
     skip:'Skip to content', collection:'Collection', craft:'Make It Yours', service:'Delivery', faq:'FAQ', instagram:'Instagram', menu:'Menu', close:'Close menu', language:'עברית',
     heroKicker:'HANDMADE IN ISRAEL · BY ROMI COHEN', heroTitle:'CHOOSE YOUR\nROMIC.', heroIntro:'', heroButton:'DISCOVER THE COLLECTION', scroll:'SCROLL TO FIND YOURS',
-    collectionTitle:'The collection', search:'Search by name or style', noResults:'No bags match your search.', filters:'FILTER & SORT', all:'All', clutches:'Clutches', topHandle:'Top handle', shoulder:'Shoulder', sort:'Sort', featured:'Collection order', lowHigh:'Price: low to high', highLow:'Price: high to low', fullCollection:'VIEW THE FULL COLLECTION',
+    collectionTitle:'The collection', search:'Search by name or style', noResults:'No bags match your search.', filters:'FILTER & SORT', all:'All', clutches:'Clutches', topHandle:'Top handle', shoulder:'Shoulder', sort:'Sort', featured:'Collection order', lowHigh:'Price: low to high', highLow:'Price: high to low',
     readyTitle:'FROM THE COLLECTION', readyCopy:'Delivery within 7 business days.', customTitle:'MAKE IT YOURS', customCopy:'Choose a model and colour. Delivery within 7 business days.', shippingTitle:'DELIVERY', shippingCopy:'Israel only · ₪30 delivery · free over ₪500 after discounts · free pickup in Givatayim.',
     privacy:'Privacy', accessibility:'Accessibility', terms:'Terms & offers', rights:'© 2026 Romic. All rights reserved.', handmade:'Handmade bags · Israel', email:'Email',
     back:'BACK TO COLLECTION', size:'SIZE', dimensions:'BAG BODY', order:'ADD TO BAG', save:'ADD TO BAG', saved:'IN YOUR BAG',
-    dimsNote:'Measurements refer to the bag body only, excluding handles and straps. As every bag is handmade, slight variations may occur.', deliveryNote:'Delivery within 7 business days · Israel delivery ₪30 · free over ₪500 after discounts · free pickup in Givatayim.', dmNote:'Your selection opens in Romi’s WhatsApp chat. Review your message and tap Send.',
+    dimsNote:'Measurements refer to the bag body only, excluding handles and straps. As every bag is handmade, slight variations may occur.', deliveryNote:'Delivery within 7 business days · Israel delivery ₪30 · free over ₪500 after discounts · free pickup in Givatayim.',
     personalTitle:'WANT A DIFFERENT COLOUR?', personalCopy:'Choose a Romic model, then make it yours.', personalLink:'EXPLORE MAKE IT YOURS', invalid:'Bag not found', invalidCopy:'This design may no longer be available.',
     finderHint:'NEED HELP CHOOSING?', finderOpen:'Find your bag', finderClose:'Close bag finder', finderCarry:'HOW DO YOU WANT TO CARRY IT?', finderSize:'WHAT SIZE DO YOU WANT?', finderDetail:'PICK A DETAIL', hand:'In hand', onShoulder:'On shoulder', clutch:'Clutch', small:'Small', medium:'Medium', large:'Large', clean:'Clean', chain:'Chain', pearls:'Pearls', matches:'YOUR MATCHES', yourRomic:'YOUR ROMIC.', noExact:'No exact match in the ready-made collection.', makeYours:'MAKE IT YOURS',
     model:'CHOOSE A MODEL', colour:'CHOOSE A COLOUR', basePrice:'BASE PRICE', bagBody:'BAG BODY', messageRomic:'SEND YOUR SELECTION ON WHATSAPP', extraNote:'Extras cost more.', detailsLabel:'More details', customLead:'Choose a model. Choose a colour.', customNote:'Base price: one solid colour with the standard handle and hardware. Straps, colour combinations, extra handles and accessories cost extra.', customVisual:'Visualisation for reference. Handmade colour and measurements may vary slightly.',
     copied:'Your message is ready in WhatsApp. Tap Send when you’re ready.', picksCopied:'Your bag is ready in WhatsApp. Tap Send when you’re ready.', picksLabel:'IN YOUR BAG', viewImage:'View', remove:'Remove', openInstagram:'open Romic on Instagram',
-    bag:'My bag', bagTitle:'Your bag', bagEmpty:'Your bag is empty.', keepBrowsing:'KEEP BROWSING', subtotal:'Subtotal', discount:'Launch offer · 20%', total:'Final total', receiving:'Delivery or pickup', delivery:'Delivery in Israel', pickup:'Pickup in Givatayim', free:'Free', shipping:'Delivery', couponLabel:'Coupon code', couponPlaceholder:'Enter code', applyCoupon:'Apply', couponDone:'Applied', couponApplied:'20% applied to ready-made bags', couponInvalid:'That code doesn’t match. Check it and try again.', couponExpired:'The launch offer has ended.', whatsapp:'SHARE YOUR SELECTION', offerTitle:'CELEBRATING OUR LAUNCH', offerSubtitle:'Off the collection', offerCodeLabel:'Your launch code', offerTerms:'20% off ready-made collection bags · Through 31 October 2026, inclusive. Custom designs and delivery are excluded.', offerAction:'EXPLORE THE COLLECTION', offerClose:'Close offer',
+    bag:'My bag', bagTitle:'Your bag', bagEmpty:'Your bag is empty.', keepBrowsing:'KEEP BROWSING', subtotal:'Subtotal', discount:'Launch offer · 20%', total:'Final total', receiving:'How to receive your order', delivery:'Delivery in Israel', pickup:'Pickup in Givatayim', free:'Free', shipping:'Delivery', couponLabel:'Coupon code', couponPlaceholder:'Enter code', applyCoupon:'Apply', couponDone:'Applied', couponApplied:'20% applied to ready-made bags', couponInvalid:'That code doesn’t match. Check it and try again.', couponExpired:'The launch offer has ended.', whatsapp:'SHARE YOUR SELECTION', offerTitle:'CELEBRATING OUR LAUNCH', offerSubtitle:'Off the collection', offerCodeLabel:'Your launch code', offerTerms:'20% off ready-made collection bags · Through 31 October 2026, inclusive. Custom designs and delivery are excluded.', offerAction:'EXPLORE THE COLLECTION', offerClose:'Close offer',
     addConfirmation:'Added to your bag.', removeConfirmation:'Removed from your bag.', openWhatsapp:'Open WhatsApp to message Romic', couponUsed:'Coupon code ROMIC2026 applied.', promoMessage:'Launch offer: 20% off ready-made collection bags with ROMIC2026. Excludes custom designs and delivery. Through 31 October 2026, inclusive.'
   },
   he: {
     skip:'דילוג לתוכן', collection:'קולקציה', craft:'עיצוב אישי', service:'משלוחים', faq:'שאלות נפוצות', instagram:'אינסטגרם', menu:'תפריט', close:'סגירת התפריט', language:'EN',
     heroKicker:'עבודת יד ישראלית · ROMI COHEN', heroTitle:'CHOOSE YOUR\nROMIC.', heroIntro:'', heroButton:'לצפייה בקולקציה', scroll:'גלי את התיק שלך',
-    collectionTitle:'הקולקציה', search:'חיפוש לפי שם או סוג', noResults:'לא נמצאו תיקים שמתאימים לחיפוש.', filters:'סינון ומיון', all:'הכול', clutches:'קלאצ׳ים', topHandle:'תיקי יד', shoulder:'תיקי כתף', sort:'מיון', featured:'סדר הקולקציה', lowHigh:'מחיר: מהנמוך לגבוה', highLow:'מחיר: מהגבוה לנמוך', fullCollection:'לכל הקולקציה',
+    collectionTitle:'הקולקציה', search:'חיפוש לפי שם או סוג', noResults:'לא נמצאו תיקים שמתאימים לחיפוש.', filters:'סינון ומיון', all:'הכול', clutches:'קלאצ׳ים', topHandle:'תיקי יד', shoulder:'תיקי כתף', sort:'מיון', featured:'סדר הקולקציה', lowHigh:'מחיר: מהנמוך לגבוה', highLow:'מחיר: מהגבוה לנמוך',
     readyTitle:'תיק מהקולקציה', readyCopy:'אספקה עד 7 ימי עסקים.', customTitle:'תיקים בעיצוב אישי', customCopy:'בחרי דגם וצבע. אספקה עד 7 ימי עסקים.', shippingTitle:'משלוחים', shippingCopy:'משלוחים בישראל בלבד · ₪30 · חינם מעל ₪500 לאחר הנחות · איסוף עצמי מגבעתיים ללא עלות.',
     privacy:'מדיניות פרטיות', accessibility:'הצהרת נגישות', terms:'תנאים ומבצעים', rights:'© 2026 Romic. כל הזכויות שמורות.', handmade:'תיקים בעבודת יד · ישראל', email:'אימייל',
     back:'חזרה לקולקציה', size:'מידה', dimensions:'מידות גוף התיק', order:'הוסיפי לסל שלי', save:'הוסיפי לסל שלי', saved:'נוסף לסל',
-    dimsNote:'המידות מתייחסות לגוף התיק בלבד, ללא ידיות ורצועות. כל תיק נסרג בעבודת יד ולכן ייתכנו הבדלים קטנים.', deliveryNote:'אספקה עד 7 ימי עסקים · משלוח בישראל ₪30 · חינם מעל ₪500 לאחר הנחות · איסוף עצמי מגבעתיים ללא עלות.', dmNote:'הבחירה שלך תיפתח בצ׳אט של רומי בוואטסאפ. בדקי את ההודעה ולחצי על שליחה.',
+    dimsNote:'המידות מתייחסות לגוף התיק בלבד, ללא ידיות ורצועות. כל תיק נסרג בעבודת יד ולכן ייתכנו הבדלים קטנים.', deliveryNote:'אספקה עד 7 ימי עסקים · משלוח בישראל ₪30 · חינם מעל ₪500 לאחר הנחות · איסוף עצמי מגבעתיים ללא עלות.',
     personalTitle:'רוצה את התיק בצבע אחר?', personalCopy:'בחרי דגם וצבע ועצבי את ה־Romic שלך.', personalLink:'לעיצוב אישי', invalid:'התיק לא נמצא', invalidCopy:'ייתכן שהדגם כבר אינו זמין.',
     finderHint:'לא בטוחה?', finderOpen:'מצאי את התיק שלך', finderClose:'סגירת שאלון התאמה', finderCarry:'איך תרצי לשאת את התיק?', finderSize:'איזה גודל תרצי?', finderDetail:'איזה גימור את אוהבת?', hand:'ביד', onShoulder:'על הכתף', clutch:'קלאץ׳', small:'קטן', medium:'בינוני', large:'גדול', clean:'נקי', chain:'שרשרת', pearls:'פנינים', matches:'התיקים שמתאימים לך', yourRomic:'YOUR ROMIC.', noExact:'לא מצאנו התאמה מדויקת. אולי תמצאי את התיק שלך בעיצוב האישי.', makeYours:'לעיצוב אישי',
     model:'בחירת דגם', colour:'בחירת צבע', basePrice:'מחיר בסיס', bagBody:'מידות גוף התיק', messageRomic:'שלחי את הבחירה שלך בוואטסאפ', extraNote:'תוספות כרוכות בתשלום.', detailsLabel:'פרטים נוספים', customLead:'בחרי דגם. בחרי צבע.', customNote:'מחיר הבסיס כולל צבע אחיד, ידית ואבזור סטנדרטיים. רצועות, שילובי צבעים, ידיות נוספות ואביזרים מתומחרים בנפרד.', customVisual:'ההדמיה להמחשה. בעבודת יד ייתכנו הבדלים קטנים בגוון ובמידות.',
     copied:'ההודעה מוכנה בוואטסאפ. כשתרצי, לחצי על שליחה.', picksCopied:'הסל שלך מוכן בוואטסאפ. כשתרצי, לחצי על שליחה.', picksLabel:'בסל שלי', viewImage:'תמונה', remove:'הסרה', openInstagram:'פתיחת Romic באינסטגרם',
-    bag:'הסל שלי', bagTitle:'הבחירות שלך', bagEmpty:'עוד לא הוספת תיק לסל.', keepBrowsing:'חזרה לקולקציה', subtotal:'סכום ביניים', discount:'הטבת השקה · 20%', total:'מחיר סופי', receiving:'איך תרצי לקבל את התיק?', delivery:'משלוח בישראל', pickup:'איסוף עצמי מגבעתיים', free:'ללא עלות', shipping:'משלוח', couponLabel:'קוד קופון', couponPlaceholder:'הזיני קוד', applyCoupon:'החילי קוד', couponDone:'הקוד הופעל', couponApplied:'20% הנחה על תיקי הקולקציה הקיימים', couponInvalid:'הקוד לא זוהה. בדקי ונסי שוב.', couponExpired:'הטבת ההשקה הסתיימה.', whatsapp:'שתפי את הבחירה בוואטסאפ', offerTitle:'חוגגות את ההשקה', offerSubtitle:'הנחה על הקולקציה', offerCodeLabel:'קוד הטבת ההשקה', offerTerms:'20% הנחה על התיקים שבקולקציה · בתוקף עד 31.10.2026 כולל. לא כולל עיצוב אישי ומשלוח.', offerAction:'לצפייה בקולקציה', offerClose:'סגירת ההטבה',
+    bag:'הסל שלי', bagTitle:'הבחירות שלך', bagEmpty:'עוד לא הוספת תיק לסל.', keepBrowsing:'חזרה לקולקציה', subtotal:'סכום ביניים', discount:'הטבת השקה · 20%', total:'מחיר סופי', receiving:'אופן קבלת ההזמנה', delivery:'משלוח בישראל', pickup:'איסוף עצמי מגבעתיים', free:'ללא עלות', shipping:'משלוח', couponLabel:'קוד קופון', couponPlaceholder:'הזיני קוד', applyCoupon:'החילי קוד', couponDone:'הקוד הופעל', couponApplied:'20% הנחה על תיקי הקולקציה הקיימים', couponInvalid:'הקוד לא זוהה. בדקי ונסי שוב.', couponExpired:'הטבת ההשקה הסתיימה.', whatsapp:'שתפי את הבחירה בוואטסאפ', offerTitle:'חוגגות את ההשקה', offerSubtitle:'הנחה על הקולקציה', offerCodeLabel:'קוד הטבת ההשקה', offerTerms:'20% הנחה על התיקים שבקולקציה · בתוקף עד 31.10.2026 כולל. לא כולל עיצוב אישי ומשלוח.', offerAction:'לצפייה בקולקציה', offerClose:'סגירת ההטבה',
     addConfirmation:'נוסף לסל שלך.', removeConfirmation:'הוסר מהסל.', openWhatsapp:'פתיחת וואטסאפ ושליחת הודעה ל־Romic', couponUsed:'קוד הקופון ROMIC2026 הופעל.', promoMessage:'הטבת השקה: 20% הנחה על תיקי הקולקציה הקיימים בקוד ROMIC2026. לא כולל עיצוב אישי ומשלוח. בתוקף עד 31.10.2026 כולל.'
   }
 };
@@ -107,9 +107,9 @@ const productDesign = {
 };
 
 function catalogProducts() { return ROMIC_PRODUCTS; }
-function collectionProducts({ expanded = false, query = '', category = 'all', sort = 'featured' } = {}) {
-  let products = catalogProducts().filter(product => (expanded || query || category !== 'all' || sort !== 'featured' || product.homeFeatured)
-    && (category === 'all' || (product.types || []).includes(category)));
+function collectionProducts({ query = '', category = 'all', sort = 'featured' } = {}) {
+  let products = catalogProducts().filter(product => category === 'all' || (product.types || []).includes(category));
+  if (sort === 'featured') products = products.slice().sort((a,b) => Number(Boolean(b.homeFeatured)) - Number(Boolean(a.homeFeatured)));
   if (query) { const matches = new Set(searchProducts(query).map(product => product.id)); products = products.filter(product => matches.has(product.id)); }
   if (sort === 'price-asc') products = products.slice().sort((a,b) => a.price - b.price || a.name.localeCompare(b.name));
   if (sort === 'price-desc') products = products.slice().sort((a,b) => b.price - a.price || a.name.localeCompare(b.name));
@@ -415,7 +415,7 @@ function enableImageFallbacks() {
 }
 
 function rememberHomePosition() {
-  let state = { expanded: false, query: '', category: 'all', sort: 'featured', scrollY: window.scrollY };
+  let state = { query: '', category: 'all', sort: 'featured', scrollY: window.scrollY };
   try { state = { ...state, ...JSON.parse(sessionStorage.getItem(collectionStorageKey) || '{}'), scrollY: window.scrollY }; } catch (_) {}
   sessionStorage.setItem(collectionStorageKey, JSON.stringify(state));
   sessionStorage.setItem(collectionReturnKey, '1');
@@ -491,11 +491,6 @@ function checkoutMarkup(method, total) {
     </div>
     <label>${tr('הערות לשליח (רשות)', 'Delivery notes (optional)')}<textarea name="deliveryNotes" maxlength="400" placeholder="${tr('למשל, קוד כניסה או להתקשר כשמגיעים', 'e.g. entry code or call on arrival')}"></textarea></label>` : '';
   return `<form class="cart-checkout" data-checkout hidden>
-    <details><summary>${tr('רוצה להוסיף משהו לתיק?', 'Want to add something to your bag?')}</summary>
-      <label>${tr('איזו תוספת תרצי? (רשות)', 'What would you like to add? (optional)')}
-        <textarea name="extras" maxlength="400" placeholder="${tr('למשל, שרשרת ארוכה', 'e.g. a longer chain')}"></textarea>
-      </label><small>${tr('רומי תחזור אלייך לגבי הבקשה.', 'Romi will get back to you about your request.')}</small>
-    </details>
     ${field('fullName', tr('שם מלא', 'Full name'), 'required autocomplete="name" maxlength="120" aria-describedby="checkout-gift"')}
     <small id="checkout-gift">${tr('אם זו מתנה, הזיני את שם מי שיקבל את החבילה.', 'If this is a gift, enter the recipient’s name.')}</small>
     ${field('phone', tr('טלפון נייד', 'Mobile phone'), 'required type="tel" dir="ltr" autocomplete="tel" maxlength="25"')}
@@ -504,17 +499,103 @@ function checkoutMarkup(method, total) {
     <small><a href="privacy.html">${tr('איך נשמרים פרטי ההזמנה?', 'How are your order details handled?')}</a></small>
     <strong>${tr('סה״כ לתשלום', 'Total to pay')} · ${formatPrice(total)}</strong>
     <button class="button" type="submit">${tr('המשך לתשלום ב־bit', 'Continue to bit')}</button>
-    <p data-checkout-status role="status" aria-live="polite"></p>
-  </form>`;
+    <p data-checkout-status role="status"></p>
+  </form><section class="checkout-payment" data-checkout-payment hidden tabindex="-1"></section>`;
 }
+
+let checkoutAttempt;
 
 function initCheckout(body, endpoint, products, coupon, method, total) {
   const form = body.querySelector('[data-checkout]');
   const open = body.querySelector('[data-open-checkout]');
   const status = form.querySelector('[data-checkout-status]');
   const submit = form.querySelector('button[type=submit]');
-  let requestBody;
-  let orderKey;
+  const payment = body.querySelector('[data-checkout-payment]');
+  const productIds = products.map(product => product.id);
+  const scope = JSON.stringify([endpoint, productIds, method, language, coupon?.code, total]);
+  const tr = (he, en) => isHebrew ? he : en;
+
+  function showPayment(order, focus = true) {
+    open.hidden = true;
+    form.hidden = true;
+    payment.hidden = false;
+    const title = document.createElement('p');
+    title.textContent = order.status === 'paid'
+      ? tr('התשלום אושר.', 'Payment confirmed.')
+      : tr('ההזמנה נשמרה וממתינה לתשלום.', 'Your order is saved and awaiting payment.');
+    const reference = document.createElement('p');
+    reference.textContent = tr(`מספר הזמנה: ${order.id} · ${formatPrice(order.total)}`, `Order ${order.id} · ${formatPrice(order.total)}`);
+    payment.replaceChildren(title, reference);
+    if (order.status === 'pending_payment') {
+      const instruction = document.createElement('p');
+      instruction.textContent = tr('ב־bit, הזיני את הסכום והוסיפי את מספר ההזמנה בהערת ההעברה.', 'In bit, enter the amount and add the order number to the payment note.');
+      const actions = document.createElement('div');
+      actions.className = 'checkout-copy';
+      const message = document.createElement('span');
+      message.className = 'checkout-copy-status';
+      message.setAttribute('role', 'status');
+      for (const [label, value] of [
+        [tr('העתקת סכום', 'Copy amount'), String(order.total)],
+        [tr('העתקת מספר הזמנה', 'Copy order number'), order.id]
+      ]) {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.textContent = label;
+        button.addEventListener('click', async () => {
+          try {
+            await navigator.clipboard.writeText(value);
+            message.textContent = tr('הועתק.', 'Copied.');
+          } catch {
+            message.textContent = tr(`להעתקה ידנית: ${value}`, `Copy manually: ${value}`);
+          }
+        });
+        actions.append(button);
+      }
+      const pay = document.createElement('a');
+      pay.href = bitPaymentUrl;
+      pay.target = '_blank';
+      pay.rel = 'noopener';
+      pay.className = 'button';
+      pay.textContent = tr('פתיחת bit', 'Open bit');
+      payment.append(instruction, actions, message, pay);
+    }
+    if (focus) payment.focus();
+  }
+
+  async function submitOrder(attempt) {
+    const response = await fetch(endpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ ...JSON.parse(attempt.payload), orderKey: attempt.key })
+    });
+    if (!response.ok) throw new Error('Order request failed');
+    const order = await response.json();
+    if (typeof order.id !== 'string' || !order.id || Math.round(order.total * 100) !== Math.round(total * 100) || !['pending_payment', 'paid'].includes(order.status)) throw new Error('Order confirmation did not match');
+    return order;
+  }
+
+  async function refreshPayment() {
+    const attempt = checkoutAttempt;
+    if (attempt?.scope !== scope || attempt.order?.status !== 'pending_payment' || attempt.refreshing) return;
+    attempt.refreshing = true;
+    try {
+      const order = await submitOrder(attempt);
+      if (checkoutAttempt === attempt && order.id === attempt.order.id && order.status === 'paid') {
+        attempt.order = order;
+        if (payment.isConnected && !payment.hidden) showPayment(order);
+      }
+    } catch {
+      // A status check failure leaves the saved order available for payment.
+    } finally {
+      attempt.refreshing = false;
+    }
+  }
+
+  payment.addEventListener('romic:refresh-payment', refreshPayment);
+  if (checkoutAttempt?.scope === scope && checkoutAttempt.order) {
+    showPayment(checkoutAttempt.order, false);
+    refreshPayment();
+  }
   open.addEventListener('click', () => {
     form.hidden = false;
     open.hidden = true;
@@ -522,43 +603,22 @@ function initCheckout(body, endpoint, products, coupon, method, total) {
   });
   form.addEventListener('submit', async event => {
     event.preventDefault();
+    if (submit.disabled) return;
     const details = Object.fromEntries([...new FormData(form)].map(([key, value]) => [key, value.trim()]));
     if (['fullName', 'phone', 'email', ...(method === 'delivery' ? ['city', 'street', 'house'] : [])].some(key => !details[key])) {
       status.textContent = isHebrew ? 'מלאי את כל שדות החובה.' : 'Complete all required fields.';
       return;
     }
-    const payload = JSON.stringify({ details, productIds: products.map(product => product.id), method, language, coupon: coupon?.code, expectedTotal: total });
-    if (payload !== requestBody) {
-      requestBody = payload;
-      orderKey = crypto.randomUUID();
+    const payload = JSON.stringify({ details, productIds, method, language, coupon: coupon?.code, expectedTotal: total });
+    if (checkoutAttempt?.scope !== scope || checkoutAttempt.payload !== payload) {
+      checkoutAttempt = { scope, payload, key: crypto.randomUUID() };
     }
+    const attempt = checkoutAttempt;
     submit.disabled = true;
+    status.textContent = '';
     try {
-      const response = await fetch(endpoint, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...JSON.parse(requestBody), orderKey })
-      });
-      if (!response.ok) throw new Error('Order request failed');
-      const order = await response.json();
-      if (!order.id || Math.round(order.total * 100) !== Math.round(total * 100) || !['pending_payment', 'paid'].includes(order.status)) throw new Error('Order confirmation did not match');
-      const reference = document.createElement('p');
-      reference.textContent = isHebrew ? `מספר הזמנה: ${order.id} · לתשלום: ${formatPrice(order.total)}` : `Order ${order.id} · Total: ${formatPrice(order.total)}`;
-      const pay = document.createElement('a');
-      pay.href = bitPaymentUrl;
-      pay.className = 'button';
-      pay.textContent = isHebrew ? 'פתיחת bit' : 'Open bit';
-      const instruction = document.createElement('p');
-      instruction.textContent = isHebrew ? 'הזיני את הסכום ב־bit וצייני את מספר ההזמנה בהערת ההעברה.' : 'Enter the total in bit and add the order number to the payment note.';
-      form.querySelectorAll('input, textarea, button').forEach(field => { field.disabled = true; });
-      if (order.status === 'paid') {
-        status.textContent = isHebrew ? `הזמנה ${order.id} כבר שולמה.` : `Order ${order.id} is already paid.`;
-        return;
-      }
-      const pending = document.createElement('p');
-      pending.textContent = isHebrew ? 'ההזמנה נשמרה וממתינה לתשלום.' : 'Your order is saved and awaiting payment.';
-      status.replaceChildren(pending, reference, instruction, pay);
-      pay.focus();
+      attempt.order = await submitOrder(attempt);
+      if (checkoutAttempt === attempt && form.isConnected) showPayment(attempt.order);
     } catch {
       status.textContent = isHebrew ? 'לא הצלחנו לאשר את ההזמנה. נסי שוב.' : 'We could not confirm your order. Please try again.';
       submit.disabled = false;
@@ -1031,14 +1091,13 @@ function productCard(product) {
 
 function renderCollection() {
   const grid = document.querySelector('[data-products]');
-  const button = document.querySelector('[data-show-all]');
   const sort = document.querySelector('[data-product-sort]');
   const categoryButtons = [...document.querySelectorAll('[data-product-category]')];
   const filterToggle = document.querySelector('[data-filter-toggle]');
   const filterPanel = document.querySelector('[data-filter-panel]');
   const results = document.querySelector('[data-product-results]');
   const returning = sessionStorage.getItem(collectionReturnKey) === '1' && !['#craft','#customize'].includes(location.hash);
-  let state = { expanded: false, query: '', category: 'all', sort: 'featured', scrollY: 0 };
+  let state = { query: '', category: 'all', sort: 'featured', scrollY: 0 };
   if (returning) {
     try { state = { ...state, ...JSON.parse(sessionStorage.getItem(collectionStorageKey) || '{}') }; } catch (_) {}
   }
@@ -1057,8 +1116,6 @@ function renderCollection() {
     results.hidden = false;
     results.classList.toggle('visually-hidden', products.length > 0);
     results.textContent = products.length ? (isHebrew ? `${products.length} תיקים מוצגים` : `${products.length} bags shown`) : copy.noResults;
-    button.textContent = copy.fullCollection;
-    button.closest('.collection-actions').hidden = state.expanded || state.query || state.category !== 'all' || state.sort !== 'featured';
     categoryButtons.forEach(item => item.setAttribute('aria-pressed', String(item.dataset.productCategory === state.category)));
     observeReveals(grid);
     if (activePick) grid.querySelector(`[data-add-to-bag="${activePick}"]`)?.focus({preventScroll:true});
@@ -1080,16 +1137,8 @@ function renderCollection() {
 
   state.query = '';
   sort.value = state.sort;
-  button.addEventListener('click', () => {
-    const previous = new Set([...grid.querySelectorAll('[data-product-id]')].map(card=>card.dataset.productId));
-    state.expanded = true;
-    drawCollection();
-    saveState();
-    const firstNew = [...grid.querySelectorAll('[data-product-id]')].find(card=>!previous.has(card.dataset.productId));
-    firstNew?.querySelector('.product-card-link')?.focus();
-  });
-  sort.addEventListener('change', () => { state.sort = sort.value; state.expanded = true; drawCollection(); });
-  categoryButtons.forEach(item => item.addEventListener('click', () => { state.category = item.dataset.productCategory; state.expanded = true; drawCollection(); }));
+  sort.addEventListener('change', () => { state.sort = sort.value; drawCollection(); });
+  categoryButtons.forEach(item => item.addEventListener('click', () => { state.category = item.dataset.productCategory; drawCollection(); }));
   filterToggle.addEventListener('click', () => {
     const isOpen = filterToggle.getAttribute('aria-expanded') === 'true';
     filterToggle.setAttribute('aria-expanded', String(!isOpen));
@@ -1682,7 +1731,7 @@ function renderProduct() {
   const imageBackdrop = image => typeof ROMIC_IMAGE_BACKDROPS !== 'undefined' ? ROMIC_IMAGE_BACKDROPS[image.split('?')[0]] || '#e4d8d3' : '#e4d8d3';
   const [initialWidth, initialHeight] = imageSize(gallery[0]);
   const galleryMarkup = `<div class="product-gallery" data-product-gallery>
-    ${product.variants ? `<fieldset class="cloud-colors"><legend>${isHebrew ? 'בחרי צבע' : 'Choose a colour'}: <strong data-chosen-color aria-live="polite">${isHebrew ? selected.he : selected.en}</strong></legend><div>${product.variants.map(v => `<button type="button" class="cloud-swatch" data-color="${v.id}" aria-label="${isHebrew ? v.he : v.en}" aria-pressed="${v.id === selected.id}"><img src="../assets/gallery-thumbs/${v.image}" data-fallback-src="../assets/products/${v.image}" alt="" width="64" height="64"></button>`).join('')}</div></fieldset>` : ''}
+    ${product.variants ? `<fieldset class="cloud-colors"><legend>${isHebrew ? 'בחרי צבע' : 'Choose a colour'}: <strong data-chosen-color aria-live="polite">${isHebrew ? selected.he : selected.en}</strong></legend><div>${product.variants.map(v => `<button type="button" class="cloud-swatch" data-color="${v.id}" aria-label="${isHebrew ? v.he : v.en}" aria-pressed="${v.id === selected.id}"><span aria-hidden="true" style="--swatch:${v.hex}"></span></button>`).join('')}</div></fieldset>` : ''}
     <div class="product-hero-image" style="aspect-ratio:4/5;--gallery-surface:${imageBackdrop(gallery[0])}"><img data-gallery-main src="../assets/products/${gallery[0]}" alt="${product.name}${selected ? ' · '+(isHebrew ? selected.he : selected.en) : ''} — ${isHebrew ? product.he : product.en}" fetchpriority="high" decoding="async" width="${initialWidth}" height="${initialHeight}"><span class="gallery-count" aria-live="polite">1 / ${gallery.length}</span><button class="gallery-control gallery-prev" type="button" data-gallery-step="-1" aria-label="${isHebrew ? 'תמונה קודמת' : 'Previous image'}">‹</button><button class="gallery-control gallery-next" type="button" data-gallery-step="1" aria-label="${isHebrew ? 'תמונה הבאה' : 'Next image'}">›</button><button class="gallery-control gallery-zoom" type="button" data-gallery-zoom aria-label="${isHebrew ? 'הגדלת התמונה' : 'Enlarge image'}">＋</button></div>
     ${gallery.length > 1 ? `<div class="product-thumbnails" aria-label="${isHebrew ? `גלריית תמונות של ${product.name}` : `${product.name} image gallery`}">${gallery.map((image, index) => `<button type="button" class="product-thumbnail" data-gallery-image="${image}" data-gallery-index="${index}" aria-label="${copy.viewImage} ${index + 1} / ${gallery.length}" aria-pressed="${index === 0}"><img src="../assets/gallery-thumbs/${image}" data-fallback-src="../assets/products/${image}" alt="" loading="lazy" decoding="async" width="240" height="300"></button>`).join('')}</div>` : ''}
   </div>`;
@@ -1692,7 +1741,7 @@ function renderProduct() {
     <section class="product-info" aria-labelledby="product-name">
     <div class="product-purchase"><dl class="product-specs"><div><dt>${copy.size}</dt><dd>${product.size}</dd></div><div><dt>${copy.dimensions}</dt><dd>${product.width} × ${product.height}${product.depth ? ` × ${product.depth}` : ''} cm</dd></div></dl>
 
-    <div class="product-actions"><button class="button product-cta" type="button" data-add-to-bag="${product.id}${selected ? ':' + selected.id : ''}" data-open-bag-after-add aria-label="${copy.save} ${product.name}">${bagIcon()} ${copy.order}</button></div><p class="dm-note">${copy.dmNote}</p><p class="product-note">${copy.dimsNote}</p><p class="delivery-note">${copy.deliveryNote}</p><details class="product-details"><summary>${isHebrew ? 'משלוחים, איסוף ושירות' : 'Delivery, collection and support'}</summary><p>${isHebrew ? 'אספקה עד 7 ימי עסקים. משלוח בישראל ₪30; חינם מעל ₪500 לאחר הנחה. איסוף עצמי מגבעתיים ללא עלות.' : 'Ready within 7 business days. Israel delivery ₪30; free over ₪500 after discounts. Free collection in Givatayim.'}</p><a href="terms.html">${isHebrew ? 'תנאי הזמנה והחזרות' : 'Order and return terms'}</a></details></div></section></div><aside class="product-buy-bar" aria-label="${copy.order}"><div>${priceMarkup(product)}<small data-buy-color>${product.name}${selected ? ' · '+(isHebrew?selected.he:selected.en) : ''}</small></div><button class="button" type="button" data-add-to-bag="${product.id}${selected ? ':'+selected.id : ''}" data-open-bag-after-add>${copy.order}</button></aside>
+    <div class="product-actions"><button class="button product-cta" type="button" data-add-to-bag="${product.id}${selected ? ':' + selected.id : ''}" data-open-bag-after-add aria-label="${copy.save} ${product.name}">${bagIcon()} ${copy.order}</button></div><p class="product-note">${copy.dimsNote}</p><p class="delivery-note">${copy.deliveryNote}</p><details class="product-details"><summary>${isHebrew ? 'משלוחים, איסוף ושירות' : 'Delivery, collection and support'}</summary><p>${isHebrew ? 'אספקה עד 7 ימי עסקים. משלוח בישראל ₪30; חינם מעל ₪500 לאחר הנחה. איסוף עצמי מגבעתיים ללא עלות.' : 'Ready within 7 business days. Israel delivery ₪30; free over ₪500 after discounts. Free collection in Givatayim.'}</p><a href="terms.html">${isHebrew ? 'תנאי הזמנה והחזרות' : 'Order and return terms'}</a></details></div></section></div><aside class="product-buy-bar" aria-label="${copy.order}"><div>${priceMarkup(product)}<small data-buy-color>${product.name}${selected ? ' · '+(isHebrew?selected.he:selected.en) : ''}</small></div><button class="button" type="button" data-add-to-bag="${product.id}${selected ? ':'+selected.id : ''}" data-open-bag-after-add>${copy.order}</button></aside>
     <a class="product-custom-link" href="./#customize"><span>${copy.personalTitle}</span><strong>${copy.personalCopy}</strong><em>${copy.personalLink} ${icon('arrow')}</em></a></div>`;
   const mainImage = main.querySelector('[data-gallery-main]');
   enableImageFallbacks();
@@ -1779,6 +1828,9 @@ document.addEventListener('DOMContentLoaded', () => {
   if (page === 'home') renderHome();
   if (page === 'product') renderProduct();
   if (page === 'document') renderDocument();
+});
+window.addEventListener('focus', () => {
+  document.querySelector('[data-cart-dialog][open] [data-checkout-payment]:not([hidden])')?.dispatchEvent(new Event('romic:refresh-payment'));
 });
 document.addEventListener('visibilitychange', () => {
   if (document.visibilityState === 'visible') refreshPromotionState();
