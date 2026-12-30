@@ -1069,7 +1069,7 @@ function productCard(product) {
   return `<article class="product-card" data-tone="${tone}" data-product-id="${product.id}" style="--card-bg:${background}">
     <button class="save-pick" type="button" data-add-to-bag="${product.id}" aria-label="${added ? copy.saved : copy.save} ${displayName}" aria-pressed="${added}">${bagIcon()}</button>
     <a class="product-card-link" data-quick-product="${product.id}" href="${bagProductUrl(product)}" aria-label="${displayName}, ${formatPrice(currentPrice(product))}, ${product.size}, ${product.width} × ${product.height} cm">
-      <div class="product-image"><img class="product-image-primary" src="../assets/cards/600/${product.image}" srcset="../assets/cards/600/${product.image} 600w, ../assets/cards/900/${product.image} 900w" sizes="(max-width:900px) 48vw, (max-width:1500px) 31vw, 460px" data-fallback-src="../assets/products/${product.image}" alt="${product.name} — ${isHebrew ? product.he : product.en}" loading="lazy" decoding="async" width="900" height="1125">${alternateImage}</div>
+      <div class="product-image"><img class="product-image-primary" src="../assets/cards/600/${product.image}" srcset="../assets/cards/600/${product.image} 600w, ../assets/cards/900/${product.image} 900w" sizes="(max-width:900px) 48vw, (max-width:1500px) 31vw, 460px" data-fallback-src="../assets/products/${product.image}" alt="${displayName} — ${isHebrew ? product.he : product.en}" loading="lazy" decoding="async" width="900" height="1125">${alternateImage}</div>
       <div class="product-meta"><h3>${product.name}</h3><span class="product-card-color"${product.color ? '' : ' aria-hidden="true"'}>${product.color ? (isHebrew ? product.color.he : product.color.en) : '&nbsp;'}</span>${priceMarkup(product)}<span class="product-card-size">${product.size} · ${product.width} × ${product.height} cm</span></div>
     </a></article>`;
 }
@@ -1718,7 +1718,7 @@ function renderProduct() {
   const galleryMarkup = `<div class="product-gallery" data-product-gallery>
     ${product.variants ? `<fieldset class="cloud-colors"><legend>${isHebrew ? 'בחרי צבע' : 'Choose a colour'}: <strong data-chosen-color aria-live="polite">${isHebrew ? selected.he : selected.en}</strong></legend><div>${product.variants.map(v => `<button type="button" class="cloud-swatch" data-color="${v.id}" aria-label="${isHebrew ? v.he : v.en}" aria-pressed="${v.id === selected.id}"><span aria-hidden="true" style="--swatch:${v.hex}"></span></button>`).join('')}</div></fieldset>` : ''}
     <div class="product-hero-image" style="aspect-ratio:4/5;--gallery-surface:${imageBackdrop(gallery[0])}"><img data-gallery-main src="../assets/products/${gallery[0]}" alt="${product.name}${selected ? ' · '+(isHebrew ? selected.he : selected.en) : ''} — ${isHebrew ? product.he : product.en}" fetchpriority="high" decoding="async" width="${initialWidth}" height="${initialHeight}"><span class="gallery-count" aria-live="polite">1 / ${gallery.length}</span><button class="gallery-control gallery-prev" type="button" data-gallery-step="-1" aria-label="${isHebrew ? 'תמונה קודמת' : 'Previous image'}">‹</button><button class="gallery-control gallery-next" type="button" data-gallery-step="1" aria-label="${isHebrew ? 'תמונה הבאה' : 'Next image'}">›</button><button class="gallery-control gallery-zoom" type="button" data-gallery-zoom aria-label="${isHebrew ? 'הגדלת התמונה' : 'Enlarge image'}">＋</button></div>
-    ${gallery.length > 1 ? `<div class="product-thumbnails" aria-label="${isHebrew ? `גלריית תמונות של ${product.name}` : `${product.name} image gallery`}">${gallery.map((image, index) => `<button type="button" class="product-thumbnail" data-gallery-image="${image}" data-gallery-index="${index}" aria-label="${copy.viewImage} ${index + 1} / ${gallery.length}" aria-pressed="${index === 0}"><img src="../assets/gallery-thumbs/${image}" data-fallback-src="../assets/products/${image}" alt="" loading="lazy" decoding="async" width="240" height="300"></button>`).join('')}</div>` : ''}
+    ${gallery.length > 1 || product.variants ? `<div class="product-thumbnails" aria-label="${isHebrew ? `גלריית תמונות של ${product.name}` : `${product.name} image gallery`}">${gallery.map((image, index) => `<button type="button" class="product-thumbnail" data-gallery-image="${image}" data-gallery-index="${index}" aria-label="${copy.viewImage} ${index + 1} / ${gallery.length}" aria-pressed="${index === 0}"><img src="../assets/gallery-thumbs/${image}" data-fallback-src="../assets/products/${image}" alt="" loading="lazy" decoding="async" width="240" height="300"></button>`).join('')}</div>` : ''}
   </div>`;
   main.innerHTML = `<div class="product-page"><a class="back-link" href="./#collection">${icon('arrow')} ${copy.back}</a><div class="product-layout">
     <div class="product-intro"><h1 class="product-name" id="product-name" lang="en">${product.name}</h1><p class="product-description">${isHebrew ? product.he : product.en}</p>${priceMarkup(product,'product-price')}</div>
@@ -1752,6 +1752,12 @@ function renderProduct() {
     main.querySelector('.gallery-count').textContent=`${galleryIndex+1} / ${gallery.length}`;
     thumbnails.forEach((button,index)=>button.setAttribute('aria-pressed', String(index===galleryIndex)));
   }
+  function syncGalleryControls() {
+    main.querySelectorAll('.product-thumbnails, .gallery-count, [data-gallery-step]').forEach(el => {
+      el.hidden = gallery.length < 2;
+    });
+  }
+  syncGalleryControls();
   bindThumbnails();
   main.querySelectorAll('[data-gallery-step]').forEach(button=>{
     button.hidden=gallery.length<2;
@@ -1790,6 +1796,7 @@ function renderProduct() {
     main.querySelectorAll('[data-open-bag-after-add]').forEach(b=>b.dataset.addToBag=`${baseProduct.id}:${selected.id}`);
     main.querySelector('[data-buy-color]').textContent=`${product.name} · ${isHebrew?selected.he:selected.en}`;
     main.querySelector('.product-thumbnails').innerHTML=gallery.map((image,i)=>`<button type="button" class="product-thumbnail" data-gallery-image="${image}" data-gallery-index="${i}" aria-label="${copy.viewImage} ${i+1} / ${gallery.length}" aria-pressed="${i===0}"><img src="../assets/gallery-thumbs/${image}" data-fallback-src="../assets/products/${image}" alt="" loading="lazy" decoding="async" width="240" height="300"></button>`).join('');
+    syncGalleryControls();
     bindThumbnails();
     structuredData.textContent=JSON.stringify({...JSON.parse(structuredData.textContent),image:gallery.map(image=>`${location.origin}${siteBasePath}/assets/products/${image}`)});
     showImage(0);enableImageFallbacks();
