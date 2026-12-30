@@ -71,7 +71,6 @@ const HOME_LOCALE = {
       ['Can I choose a model and colour?','Yes. In Romic Your Way, choose from the available models and colours. Straps, colour combinations and extra details may cost more.'],
       ['When will my bag arrive?','Delivery within 7 business days for both collection bags and custom designs.'],
       ['What are the delivery and pickup options?','Delivery is available within Israel for ₪30. Pickup in Givatayim is free.'],
-      ['How does the launch offer work?','Enter ROMIC2026 in My bag for 20% off ready-made collection bags through 31 October 2026. It excludes custom designs and delivery, and can’t be combined with another offer.'],
       ['Can I return or cancel an order?','Returns and cancellations follow Israeli consumer law. Change-of-mind cancellations are subject to the statutory cancellation fee and return shipping is at the customer’s expense. See the returns and cancellation terms in the footer.']
     ],
     faqContact:'HAVE A QUESTION? MESSAGE ROMIC ON WHATSAPP', faqMessage:'Hi Romic! I have a question about the bags on your website.',
@@ -91,7 +90,6 @@ const HOME_LOCALE = {
       ['אפשר לבחור דגם וצבע?','כן. בעיצוב האישי בחרי דגם וצבע מתוך האפשרויות הקיימות. רצועות, שילובי צבעים ותוספות עשויים להיות בתוספת תשלום.'],
       ['מה זמן האספקה של התיקים?','אספקה עד 7 ימי עסקים, לתיקים מהקולקציה ולתיקים בעיצוב אישי.'],
       ['מהן אפשרויות המשלוח והאיסוף?','משלוחים בישראל בלבד בעלות ₪30, או איסוף עצמי מגבעתיים ללא עלות.'],
-      ['איך מקבלים את הטבת ההשקה?','הזיני את הקוד ROMIC2026 בסל שלי וקבלי 20% הנחה על תיקי הקולקציה הקיימים, עד 31.10.2026. ההטבה לא כוללת עיצוב אישי או משלוח, ואינה מצטרפת למבצע אחר.'],
       ['אפשר להחזיר או לבטל הזמנה?','ביטול והחזרה בהתאם לחוק הגנת הצרכן. בביטול עקב חרטה ייגבו דמי ביטול כחוק והחזרת התיק תהיה על חשבון הלקוחה. לפרטים עברי לתנאי ההחזרות והביטולים בתחתית האתר.']
     ],
     faqContact:'יש לך שאלה? כתבי ל־ROMIC בוואטסאפ', faqMessage:'היי Romic! יש לי שאלה לגבי התיקים באתר.',
@@ -138,7 +136,7 @@ function renderSaleBanner() {
   window.clearInterval?.(window.romicBannerTimer);
   if (!novemberIsActive()) return;
   if (winterIsActive()) {
-    const messages = isHebrew ? ['20% הנחה על כל האתר עד 31.1.2027','משלוח חינם מעל ₪500 לאחר הנחה'] : ['20% OFF SITEWIDE THROUGH 31 JAN 2027','FREE SHIPPING OVER ₪500 AFTER DISCOUNTS'];
+    const messages = isHebrew ? ['מבצע שנה חדשה! · 20% על כל האתר עד 31.1.2027','משלוח חינם מעל ₪500 לאחר הנחה'] : ['NEW YEAR SALE! · 20% OFF THROUGH 31 JAN 2027','FREE SHIPPING OVER ₪500 AFTER DISCOUNTS'];
     host.insertAdjacentHTML('afterbegin', `<aside class="sale-banner black-banner" data-sale-banner aria-label="${isHebrew ? 'מבצע' : 'Sale'}"><button type="button" data-banner-prev aria-label="${isHebrew ? 'הודעה קודמת' : 'Previous announcement'}">‹</button><span data-banner-message role="status" aria-live="off">${messages[0]}</span><button type="button" data-banner-pause aria-pressed="false" aria-label="${isHebrew ? 'עצירת החלפת הודעות' : 'Pause rotating announcements'}"><span aria-hidden="true">Ⅱ</span></button><button type="button" data-banner-next aria-label="${isHebrew ? 'הודעה הבאה' : 'Next announcement'}">›</button></aside>`);
     let index = 0; const banner = host.querySelector('[data-sale-banner]');
     const show = step => { index = (index + step + messages.length) % messages.length; banner.querySelector('[data-banner-message]').textContent = messages[index]; };
@@ -171,12 +169,7 @@ function currentFaqs() {
       ? 'הוסיפי תיקים לסל, בחרי משלוח או איסוף ומלאי את הפרטים. לפני המעבר ל־bit יוצגו הסכום ומספר ההזמנה.'
       : 'Add bags to your cart, choose delivery or pickup, and enter your details. Your total and order number appear before you open bit.'];
     if (index === 5) return [entry[0], isHebrew ? 'משלוח בישראל ₪30; חינם בהזמנה מעל ₪500 לאחר הנחות. איסוף עצמי מגבעתיים ללא עלות.' : 'Israel delivery is ₪30, free on orders over ₪500 after discounts. Free pickup in Givatayim.'];
-    if (index !== 6) return entry;
-    return isHebrew ? ['יש מבצעים או הטבות?', 'מדי פעם אנחנו יוצאות במבצעים והטבות מיוחדות. כדאי לעקוב אחרינו באינסטגרם @romic_brand כדי לא לפספס, ואם יש מבצע פעיל הוא יופיע גם באתר.'] : ['Do you have any sales or special offers?', 'We occasionally run sales and special offers. Follow us on Instagram @romic_brand so you don’t miss out. Any active offers will also appear on our website.'];
-
-
-
-
+    return entry;
   });
 }
 let promotionTimer;
@@ -189,12 +182,6 @@ function refreshPromotionState() {
     renderSaleBanner();
     document.querySelectorAll('[data-custom-sale-note]').forEach(note => { note.hidden = !novemberIsActive(); });
     if (document.body?.dataset.doc === 'terms') { const root = document.querySelector('[data-doc-content]'); if (root) root.innerHTML = getDocuments(language).terms; }
-    const entries = currentFaqs();
-    document.querySelectorAll('.faq-item').forEach((item, index) => {
-      if (!entries[index]) return;
-      item.querySelector('summary').textContent = entries[index][0];
-      item.querySelector('p').textContent = entries[index][1];
-    });
     refreshPriceDisplays();
     const heroPrice = document.querySelector('.cloud-hero-price'); if (heroPrice) { heroPrice.textContent = winterIsActive() ? (isHebrew ? 'עד 31.1.2027 · ללא כפל הנחות' : 'Through 31.1.2027 · Offers cannot be combined') : ''; const offer=document.querySelector('[data-hero-offer]'); if(offer) offer.innerHTML=winterIsActive() ? `<strong>20%</strong> ${isHebrew?'הנחה על כל האתר':'off sitewide'}` : (isHebrew?'הקולקציה החדשה':'The new collection'); }
   }
@@ -339,7 +326,7 @@ function priceMarkup(product, className = 'price', custom = false) {
   return `<span class="${className}${discounted ? ' is-discounted' : ''}" data-price-base="${product.price}" data-price-custom="${custom}">${discounted ? `<del title="${isHebrew ? 'מחיר מקורי' : 'Original price'}">${formatPrice(product.price)}</del>` : ''}<strong>${formatPrice(price)}</strong>${discounted ? `<span class="price-offer" dir="auto">${isHebrew ? `${coupon.percent}% הנחה` : `${coupon.percent}% off`}</span>` : ''}</span>`;
 }
 function couponLabel(coupon) {
-  if (coupon.code === 'JAN20') return isHebrew ? 'הנחה · 20%' : '20% off';
+  if (coupon.code === 'JAN20') return isHebrew ? 'מבצע שנה חדשה! · 20%' : 'New Year Sale! · 20%';
   return coupon.automatic ? (isHebrew ? 'מבצע נובמבר · 25%' : 'November Sale · 25%') : (isHebrew ? `הנחה · ${coupon.percent}%` : `Offer · ${coupon.percent}%`);
 }
 function refreshPriceDisplays() {
@@ -465,7 +452,7 @@ function makeWhatsappMessage(products, couponApplied = activeCoupon(), method = 
   const lines = products.map(product => `${product.name} · ${product.size} · ${formatPrice(cartPrice(product, couponApplied))}`);
   const intro = isHebrew ? 'היי, אשמח להזמין:' : 'Hi, I’d like to order:';
   const coupon = couponApplied === true ? couponByCode(promoCode) : couponApplied;
-  const offer = coupon ? `\n${coupon.automatic ? (winterIsActive() ? (isHebrew ? 'הנחה' : 'Sale') : isHebrew ? 'מבצע נובמבר' : 'November Sale') : `${isHebrew ? 'קוד קופון' : 'Coupon'} ${coupon.code}`} · ${coupon.percent}%` : '';
+  const offer = coupon ? `\n${coupon.automatic ? (winterIsActive() ? (isHebrew ? 'מבצע שנה חדשה!' : 'New Year Sale!') : isHebrew ? 'מבצע נובמבר' : 'November Sale') : `${isHebrew ? 'קוד קופון' : 'Coupon'} ${coupon.code}`} · ${coupon.percent}%` : '';
   const totals = calculateCart(products, couponApplied, method);
   const receiving = method === 'pickup' ? `${copy.pickup} · ${copy.free}` : `${copy.delivery} · ${formatPrice(totals.shipping)}`;
   return `${intro}\n${lines.join('\n')}${offer}\n${receiving}\n${copy.total}: ${formatPrice(totals.total)}`;
@@ -851,12 +838,13 @@ function applyHomeCopy() {
     faqIntro.querySelector('h2').innerHTML = locale.faqTitle;
     faqIntro.querySelector('p:last-child').textContent = locale.faqIntro;
   }
+  const entries = currentFaqs();
   document.querySelectorAll('.faq-item').forEach((item, index) => {
-    const entry = currentFaqs()[index];
-    if (!entry) return;
+    const entry = entries[index];
+    if (!entry) { item.remove(); return; }
     item.querySelector('summary').textContent = entry[0];
     item.querySelector('p').textContent = entry[1];
-    if (index === 7) {
+    if (index === entries.length - 1) {
       const link = document.createElement('a');
       link.href = 'terms.html#returns';
       link.textContent = isHebrew ? 'לתנאי ההחזרות והביטולים' : 'Returns & cancellation terms';
@@ -1347,7 +1335,7 @@ function renderCustomizer() {
     const coupon = activeCoupon();
     const finalPrice = currentPrice(selectedModel, true);
     const pricing = isHebrew ? `מחיר בסיס ${formatPrice(finalPrice)}. תוספות יתומחרו בנפרד.` : `Base price ${formatPrice(finalPrice)}. Extras are priced separately.`;
-    const offer = coupon?.custom ? ` ${coupon.automatic ? (winterIsActive() ? (isHebrew ? 'הנחה' : 'Sale') : isHebrew ? 'מבצע נובמבר' : 'November Sale') : `${isHebrew ? 'קוד קופון' : 'Coupon'} ${coupon.code}`} · ${coupon.percent}%` : '';
+    const offer = coupon?.custom ? ` ${coupon.automatic ? (winterIsActive() ? (isHebrew ? 'מבצע שנה חדשה!' : 'New Year Sale!') : isHebrew ? 'מבצע נובמבר' : 'November Sale') : `${isHebrew ? 'קוד קופון' : 'Coupon'} ${coupon.code}`} · ${coupon.percent}%` : '';
     customWhatsappMessage = `${message} ${pricing}${offer}`;
     cta.href = whatsappUrl(customWhatsappMessage);
     root.dataset.selectedModel = selectedModel.id;
