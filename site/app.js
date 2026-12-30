@@ -8,9 +8,9 @@ const promoStartsAt = Date.parse('2026-10-02T20:45:00+03:00');
 const promoEndsAt = Date.parse('2026-11-01T00:00:00+02:00');
 const novemberStartsAt = Date.parse('2026-11-03T00:00:00+02:00');
 const novemberEndsAt = Date.parse('2026-11-09T00:00:00+02:00');
-const blackStartsAt = Date.parse('2026-11-18T00:00:00+02:00');
-const blackEndsAt = Date.parse('2026-12-01T00:00:00+02:00');
-function blackIsActive() { return Date.now() >= blackStartsAt && Date.now() < blackEndsAt; }
+const winterStartsAt = Date.parse('2026-12-30T00:00:00+02:00');
+const winterEndsAt = Date.parse('2027-02-01T00:00:00+02:00');
+function winterIsActive() { return Date.now() >= winterStartsAt && Date.now() < winterEndsAt; }
 const deliveryPrice = 30;
 const friendCouponCode = 'ROMICGIRLS30';
 const instagramReel = 'https://www.instagram.com/reel/DdbnlpQMoNE/';
@@ -123,10 +123,10 @@ function finderProducts({ type, size, detail } = {}) {
 
 function formatPrice(price) { return `₪${Number(price.toFixed(2)).toLocaleString('he-IL', {maximumFractionDigits:2})}`; }
 function promoIsActive() { const now = Date.now(); return now >= promoStartsAt && now < promoEndsAt; }
-function novemberIsActive() { const now = Date.now(); return blackIsActive() || (now >= novemberStartsAt && now < novemberEndsAt); }
-function novemberOffer() { return blackIsActive() ? {code:'BLACK20', percent:20, custom:true, automatic:true} : novemberIsActive() ? { code:'NOVEMBER', percent:25, custom:true, automatic:true } : null; }
+function novemberIsActive() { const now = Date.now(); return winterIsActive() || (now >= novemberStartsAt && now < novemberEndsAt); }
+function novemberOffer() { return winterIsActive() ? {code:'JAN20', percent:20, custom:true, automatic:true} : novemberIsActive() ? { code:'NOVEMBER', percent:25, custom:true, automatic:true } : null; }
 function novemberTerms() {
-  if (blackIsActive()) return isHebrew ? 'BLACK FRIDAY · 20% הנחה אוטומטית על כל האתר, גם על עיצוב אישי. BLACK20 כחלופה, ללא כפל הנחות. עד 30.11.2026 לפי שעון ישראל. משלוח חינם בהזמנה מעל ₪500 לאחר הנחה; אחרת ₪30.' : 'BLACK FRIDAY · 20% automatically off sitewide, including custom designs. BLACK20 is an alternative, never an extra discount. Through 30 November 2026, Israel time. Free delivery on orders over ₪500 after discount; otherwise ₪30.';
+  if (winterIsActive()) return isHebrew ? '20% הנחה אוטומטית על כל האתר, כולל עיצוב אישי, עד 31.1.2027 כולל לפי שעון ישראל. אין כפל הנחות. משלוח חינם מעל ₪500 לאחר הנחה.' : '20% off sitewide automatically, including custom designs, through 31 January 2027 (Israel time). Offers cannot be combined. Free shipping over ₪500 after discounts.';
   return isHebrew ? '25% הנחה על כל האתר, כולל עיצוב אישי. עד 8.11.2026 כולל, לפי שעון ישראל. משלוח בתשלום נפרד. אין כפל הטבות.' : '25% off sitewide, including custom designs. Through 8 November 2026, inclusive, Israel time. Delivery charged separately. Offers cannot be combined.';
 }
 let bannerPaused = null;
@@ -137,9 +137,9 @@ function renderSaleBanner() {
   host.querySelector('[data-sale-banner]')?.remove();
   window.clearInterval?.(window.romicBannerTimer);
   if (!novemberIsActive()) return;
-  if (blackIsActive()) {
-    const messages = isHebrew ? ['BLACK FRIDAY · 20% הנחה על כל האתר','משלוח חינם בהזמנה מעל ₪500','עד 30.11.2026 · BLACK20 ללא כפל הנחות'] : ['BLACK FRIDAY · 20% OFF SITEWIDE','FREE DELIVERY ON ORDERS OVER ₪500','THROUGH 30.11.2026 · BLACK20 · NO STACKING'];
-    host.insertAdjacentHTML('afterbegin', `<aside class="sale-banner black-banner" data-sale-banner aria-label="Black Friday"><button type="button" data-banner-prev aria-label="${isHebrew ? 'הודעה קודמת' : 'Previous announcement'}">‹</button><span data-banner-message role="status" aria-live="off">${messages[0]}</span><button type="button" data-banner-pause aria-pressed="false" aria-label="${isHebrew ? 'עצירת החלפת הודעות' : 'Pause rotating announcements'}"><span aria-hidden="true">Ⅱ</span></button><button type="button" data-banner-next aria-label="${isHebrew ? 'הודעה הבאה' : 'Next announcement'}">›</button></aside>`);
+  if (winterIsActive()) {
+    const messages = isHebrew ? ['20% הנחה על כל האתר עד 31.1.2027','משלוח חינם מעל ₪500 לאחר הנחה'] : ['20% OFF SITEWIDE THROUGH 31 JAN 2027','FREE SHIPPING OVER ₪500 AFTER DISCOUNTS'];
+    host.insertAdjacentHTML('afterbegin', `<aside class="sale-banner black-banner" data-sale-banner aria-label="${isHebrew ? 'מבצע' : 'Sale'}"><button type="button" data-banner-prev aria-label="${isHebrew ? 'הודעה קודמת' : 'Previous announcement'}">‹</button><span data-banner-message role="status" aria-live="off">${messages[0]}</span><button type="button" data-banner-pause aria-pressed="false" aria-label="${isHebrew ? 'עצירת החלפת הודעות' : 'Pause rotating announcements'}"><span aria-hidden="true">Ⅱ</span></button><button type="button" data-banner-next aria-label="${isHebrew ? 'הודעה הבאה' : 'Next announcement'}">›</button></aside>`);
     let index = 0; const banner = host.querySelector('[data-sale-banner]');
     const show = step => { index = (index + step + messages.length) % messages.length; banner.querySelector('[data-banner-message]').textContent = messages[index]; };
     banner.querySelector('[data-banner-prev]').onclick = () => show(-1); banner.querySelector('[data-banner-next]').onclick = () => show(1);
@@ -172,11 +172,11 @@ function currentFaqs() {
       : 'Add bags to your cart, choose delivery or pickup, and enter your details. Your total and order number appear before you open bit.'];
     if (index === 5) return [entry[0], isHebrew ? 'משלוח בישראל ₪30; חינם בהזמנה מעל ₪500 לאחר הנחות. איסוף עצמי מגבעתיים ללא עלות.' : 'Israel delivery is ₪30, free on orders over ₪500 after discounts. Free pickup in Givatayim.'];
     if (index !== 6) return entry;
-    if (blackIsActive()) return [isHebrew ? 'מה כולל מבצע BLACK FRIDAY?' : 'What’s included in BLACK FRIDAY?', novemberTerms()];
-    if (novemberIsActive()) return [isHebrew ? 'מה כולל מבצע נובמבר?' : 'What’s included in the November Sale?', novemberTerms()];
-    if (Date.now() >= blackEndsAt) return [isHebrew ? 'האם יש מבצע פעיל?' : 'Is there a sale running?', isHebrew ? 'מבצע BLACK FRIDAY הסתיים ב־30.11.2026. המחירים המוצגים באתר הם המחירים הנוכחיים.' : 'BLACK FRIDAY ended on 30 November 2026. The displayed prices are current.'];
-    if (Date.now() >= novemberEndsAt) return [isHebrew ? 'האם יש מבצע פעיל?' : 'Is there a sale running?', isHebrew ? 'מבצע נובמבר הסתיים ב־8.11.2026. המחירים המוצגים באתר הם המחירים הנוכחיים.' : 'The November Sale ended on 8 November 2026. The prices displayed are the current prices.'];
-    return Date.now() >= promoEndsAt ? [entry[0], isHebrew ? 'הטבת ההשקה הסתיימה ב־31.10.2026. המחירים המוצגים באתר הם המחירים הנוכחיים, והקוד ROMIC2026 אינו פעיל.' : 'The launch offer ended on 31 October 2026. The prices shown on the website are the current prices, and ROMIC2026 is no longer active.'] : entry;
+    return isHebrew ? ['יש מבצעים או הטבות?', 'מדי פעם אנחנו יוצאות במבצעים והטבות מיוחדות. כדאי לעקוב אחרינו באינסטגרם @romic_brand כדי לא לפספס, ואם יש מבצע פעיל הוא יופיע גם באתר.'] : ['Do you have any sales or special offers?', 'We occasionally run sales and special offers. Follow us on Instagram @romic_brand so you don’t miss out. Any active offers will also appear on our website.'];
+
+
+
+
   });
 }
 let promotionTimer;
@@ -196,11 +196,11 @@ function refreshPromotionState() {
       item.querySelector('p').textContent = entries[index][1];
     });
     refreshPriceDisplays();
-    const heroPrice = document.querySelector('.cloud-hero-price'); if (heroPrice) { heroPrice.textContent = blackIsActive() ? (isHebrew ? 'עד 30.11.2026 · BLACK20 · ללא כפל הנחות' : 'Through 30.11.2026 · BLACK20 · Offers cannot be combined') : ''; const offer=document.querySelector('[data-hero-offer]'); if(offer) offer.innerHTML=blackIsActive() ? `<strong>20%</strong> ${isHebrew?'הנחה על כל האתר':'off sitewide'}` : (isHebrew?'הקולקציה החדשה':'The new collection'); }
+    const heroPrice = document.querySelector('.cloud-hero-price'); if (heroPrice) { heroPrice.textContent = winterIsActive() ? (isHebrew ? 'עד 31.1.2027 · ללא כפל הנחות' : 'Through 31.1.2027 · Offers cannot be combined') : ''; const offer=document.querySelector('[data-hero-offer]'); if(offer) offer.innerHTML=winterIsActive() ? `<strong>20%</strong> ${isHebrew?'הנחה על כל האתר':'off sitewide'}` : (isHebrew?'הקולקציה החדשה':'The new collection'); }
   }
   window.clearTimeout(promotionTimer);
   const now = Date.now();
-  const boundary = [promoStartsAt, promoEndsAt, novemberStartsAt, novemberEndsAt, blackStartsAt, blackEndsAt].find(time => time > now);
+  const boundary = [promoStartsAt, promoEndsAt, novemberStartsAt, novemberEndsAt, winterStartsAt, winterEndsAt].find(time => time > now);
   if (boundary > now) promotionTimer = window.setTimeout(refreshPromotionState, Math.min(boundary - now, 2147483647));
 }
 function isInternalHomeReturn() {
@@ -312,7 +312,7 @@ function initAbout() {
 
 function couponByCode(code) {
   const normalized = String(code || '').trim().toUpperCase();
-  if (normalized === 'BLACK20' && blackIsActive()) return {code:'BLACK20',percent:20,custom:true};
+
   if (normalized === friendCouponCode) return { code:friendCouponCode, percent:30, custom:true };
   if (normalized === promoCode && promoIsActive()) return { code:promoCode, percent:20, custom:false };
   return null;
@@ -339,7 +339,7 @@ function priceMarkup(product, className = 'price', custom = false) {
   return `<span class="${className}${discounted ? ' is-discounted' : ''}" data-price-base="${product.price}" data-price-custom="${custom}">${discounted ? `<del title="${isHebrew ? 'מחיר מקורי' : 'Original price'}">${formatPrice(product.price)}</del>` : ''}<strong>${formatPrice(price)}</strong>${discounted ? `<span class="price-offer" dir="auto">${isHebrew ? `${coupon.percent}% הנחה` : `${coupon.percent}% off`}</span>` : ''}</span>`;
 }
 function couponLabel(coupon) {
-  if (coupon.code === 'BLACK20') return 'BLACK FRIDAY · 20%';
+  if (coupon.code === 'JAN20') return isHebrew ? 'הנחה · 20%' : '20% off';
   return coupon.automatic ? (isHebrew ? 'מבצע נובמבר · 25%' : 'November Sale · 25%') : (isHebrew ? `הנחה · ${coupon.percent}%` : `Offer · ${coupon.percent}%`);
 }
 function refreshPriceDisplays() {
@@ -458,14 +458,14 @@ function getDeliveryMethod() {
 function calculateCart(products, couponApplied, method) {
   const subtotal = products.reduce((sum, product) => sum + product.price, 0);
   const discountedSubtotal = products.reduce((sum, product) => sum + cartPrice(product, couponApplied), 0);
-  const shipping = method === 'pickup' || (Date.now() >= blackStartsAt && discountedSubtotal > 500) ? 0 : deliveryPrice;
+  const shipping = method === 'pickup' || (discountedSubtotal > 500) ? 0 : deliveryPrice;
   return { subtotal, discount: subtotal - discountedSubtotal, shipping, total: discountedSubtotal + shipping };
 }
 function makeWhatsappMessage(products, couponApplied = activeCoupon(), method = getDeliveryMethod()) {
   const lines = products.map(product => `${product.name} · ${product.size} · ${formatPrice(cartPrice(product, couponApplied))}`);
   const intro = isHebrew ? 'היי, אשמח להזמין:' : 'Hi, I’d like to order:';
   const coupon = couponApplied === true ? couponByCode(promoCode) : couponApplied;
-  const offer = coupon ? `\n${coupon.automatic ? (blackIsActive() ? 'BLACK FRIDAY' : isHebrew ? 'מבצע נובמבר' : 'November Sale') : `${isHebrew ? 'קוד קופון' : 'Coupon'} ${coupon.code}`} · ${coupon.percent}%` : '';
+  const offer = coupon ? `\n${coupon.automatic ? (winterIsActive() ? (isHebrew ? 'הנחה' : 'Sale') : isHebrew ? 'מבצע נובמבר' : 'November Sale') : `${isHebrew ? 'קוד קופון' : 'Coupon'} ${coupon.code}`} · ${coupon.percent}%` : '';
   const totals = calculateCart(products, couponApplied, method);
   const receiving = method === 'pickup' ? `${copy.pickup} · ${copy.free}` : `${copy.delivery} · ${formatPrice(totals.shipping)}`;
   return `${intro}\n${lines.join('\n')}${offer}\n${receiving}\n${copy.total}: ${formatPrice(totals.total)}`;
@@ -653,7 +653,7 @@ function renderCartContents() {
   const checkoutAction = checkoutEndpoint
     ? `<button type="button" class="button" data-open-checkout>${isHebrew ? 'לפרטי ההזמנה' : 'Order details'}</button>${checkoutMarkup(method, total)}`
     : `<a class="button cart-whatsapp" href="${whatsappUrl(makeWhatsappMessage(products, applied, method))}" target="_blank" rel="external noopener" aria-label="${copy.whatsapp} — ${copy.openWhatsapp}">${icon('whatsapp')} ${copy.whatsapp}</a>`;
-  const totalsMarkup = `<fieldset class="cart-delivery"><legend>${copy.receiving}</legend><div class="cart-delivery-options">${['pickup','delivery'].map(value => `<label><input type="radio" name="cart-delivery" value="${value}" ${method === value ? 'checked' : ''}><span>${value === 'delivery' ? copy.delivery : copy.pickup}<strong>${value === 'delivery' ? (Date.now() >= blackStartsAt && subtotal - discountAmount > 500 ? copy.free : formatPrice(deliveryPrice)) : copy.free}</strong></span></label>`).join('')}</div></fieldset><dl class="cart-totals" aria-live="polite" aria-atomic="true"><div><dt>${copy.subtotal}</dt><dd>${formatPrice(subtotal)}</dd></div>${discountAmount ? `<div><dt>${couponLabel(applied)}</dt><dd>−${formatPrice(discountAmount)}</dd></div>` : ''}<div><dt>${method === 'pickup' ? copy.pickup : copy.shipping}</dt><dd>${shipping ? formatPrice(shipping) : copy.free}</dd></div><div class="cart-total"><dt>${copy.total}</dt><dd>${formatPrice(total)}</dd></div></dl>${checkoutAction}<p class="cart-terms">${novemberIsActive() ? novemberTerms() : applied?.code === promoCode ? copy.promoMessage : ''} <a href="terms.html">${copy.terms}</a></p>`;
+  const totalsMarkup = `<fieldset class="cart-delivery"><legend>${copy.receiving}</legend><div class="cart-delivery-options">${['pickup','delivery'].map(value => `<label><input type="radio" name="cart-delivery" value="${value}" ${method === value ? 'checked' : ''}><span>${value === 'delivery' ? copy.delivery : copy.pickup}<strong>${value === 'delivery' ? (subtotal - discountAmount > 500 ? copy.free : formatPrice(deliveryPrice)) : copy.free}</strong></span></label>`).join('')}</div></fieldset><dl class="cart-totals" aria-live="polite" aria-atomic="true"><div><dt>${copy.subtotal}</dt><dd>${formatPrice(subtotal)}</dd></div>${discountAmount ? `<div><dt>${couponLabel(applied)}</dt><dd>−${formatPrice(discountAmount)}</dd></div>` : ''}<div><dt>${method === 'pickup' ? copy.pickup : copy.shipping}</dt><dd>${shipping ? formatPrice(shipping) : copy.free}</dd></div><div class="cart-total"><dt>${copy.total}</dt><dd>${formatPrice(total)}</dd></div></dl>${checkoutAction}<p class="cart-terms">${novemberIsActive() ? novemberTerms() : applied?.code === promoCode ? copy.promoMessage : ''} <a href="terms.html">${copy.terms}</a></p>`;
   body.innerHTML = (products.length ? `<div class="cart-lines">${items}</div>` : emptyMarkup) + couponMarkup + (products.length ? totalsMarkup : '');
   if (checkoutEndpoint && products.length) initCheckout(body, checkoutEndpoint, products, applied, method, total);
   body.querySelectorAll('input[name=cart-delivery]').forEach(input => input.addEventListener('change', () => {
@@ -818,10 +818,10 @@ function applyHomeCopy() {
   replaceCanonical(`${location.origin}${siteBasePath}/${language}/`);
   updateAlternateLinks();
   document.querySelector('[data-hero-kicker]').textContent = 'ROMIC / HANDMADE IN ISRAEL';
-  document.querySelector('[data-hero-title]').innerHTML = blackIsActive() ? 'Black <i>Friday</i>' : 'CLOUD <i>NINE</i>';
-  document.querySelector('[data-hero-offer]').innerHTML = blackIsActive() ? `<strong>20%</strong> ${isHebrew ? 'הנחה על כל האתר' : 'off sitewide'}` : (isHebrew ? 'הקולקציה החדשה' : 'The new collection');
+  document.querySelector('[data-hero-title]').innerHTML = 'CLOUD <i>NINE</i>';
+  document.querySelector('[data-hero-offer]').innerHTML = winterIsActive() ? `<strong>20%</strong> ${isHebrew ? 'הנחה על כל האתר' : 'off sitewide'}` : (isHebrew ? 'הקולקציה החדשה' : 'The new collection');
   document.querySelector('[data-hero-button]').textContent = isHebrew ? 'לגלות את הקולקציה' : 'EXPLORE THE COLLECTION';
-  document.querySelector('.cloud-hero-price').textContent = blackIsActive() ? (isHebrew ? 'עד 30.11.2026 · BLACK20 · ללא כפל הנחות' : 'Through 30.11.2026 · BLACK20 · Offers cannot be combined') : '';
+  document.querySelector('.cloud-hero-price').textContent = winterIsActive() ? (isHebrew ? 'עד 31.1.2027 · ללא כפל הנחות' : 'Through 31.1.2027 · Offers cannot be combined') : '';
   document.querySelector('[data-collection-title]').textContent = copy.collectionTitle;
   document.querySelector('[data-collection-title]').lang = language;
   document.querySelector('[data-scroll-cue]')?.replaceChildren(document.createTextNode(copy.scroll), document.createRange().createContextualFragment(icon('down')));
@@ -910,6 +910,7 @@ function setLanguage(nextLanguage, historyMode = 'replace') {
   if (page === 'product') renderProduct();
   if (page === 'document') renderDocument();
   refreshPriceDisplays();
+  updateContact();
   const restoreScroll = () => {
     const previousBehavior = document.documentElement.style.scrollBehavior;
     document.documentElement.style.scrollBehavior = 'auto';
@@ -938,11 +939,7 @@ function enableLanguageSwitching() {
 
 function header() {
   const siteRoot = './';
-  const isProductPage = document.body.dataset.page === 'product';
-  const isDocumentPage = document.body.dataset.page === 'document';
-  const productId = new URLSearchParams(location.search).get('id') || location.pathname.match(/\/product-([a-z0-9-]+)\.html$/i)?.[1];
-  const productPage = productId ? `product-${encodeURIComponent(productId)}.html` : `product.html${location.search}`;
-  const otherLanguage = `${isHebrew ? '../en/' : '../he/'}${isProductPage ? productPage : isDocumentPage ? `${document.body.dataset.doc}.html` : ''}`;
+  const otherLanguage = localeUrl(isHebrew ? 'en' : 'he');
   const navigation = `<a href="${siteRoot}#collection">${copy.collection}</a><a href="${siteRoot}#customize">${copy.craft}</a><a href="${siteRoot}#faq">${copy.faq}</a>`;
   const aboutLink = `<a href="#about-romic" data-open-about aria-haspopup="dialog">${isHebrew ? 'הכירי את ROMIC' : 'Meet ROMIC'}</a>`;
   const cartButton = `<button class="bag-link" type="button" data-open-cart aria-label="${copy.bag}">${bagIcon()} <span data-cart-label>${copy.bag}</span><span class="bag-count" data-cart-count>0</span></button>`;
@@ -1331,7 +1328,7 @@ function renderCustomizer() {
     <div class="customizer-visual"><img data-custom-image src="" alt="" loading="lazy" decoding="async" width="1200" height="1500"><span class="customizer-live" aria-live="polite" data-custom-live></span></div>
     <div class="customizer-controls"><fieldset><legend>01 · ${copy.model}</legend><div class="model-options" data-model-options></div></fieldset><fieldset><legend>02 · ${copy.colour}</legend><div class="color-options" data-color-options></div></fieldset>
     <div class="customizer-summary"><div><span>${copy.basePrice}</span><strong data-custom-price data-refresh-custom-price></strong></div><div><span>${copy.bagBody}</span><strong data-custom-size></strong></div></div>
-    <p class="customizer-sale-note" data-custom-sale-note ${novemberIsActive() ? '' : 'hidden'}>${isHebrew ? `${novemberOffer()?.percent}% הנחה גם על עיצוב אישי · עד ${blackIsActive() ? '30.11.2026' : '08.11.2026'}` : `${novemberOffer()?.percent}% off custom designs too · Through ${blackIsActive() ? '30.11.2026' : '08.11.2026'}`}</p><p class="customizer-extras">${copy.extraNote}</p><a class="button button-light customizer-cta" href="${whatsappBase}" target="_blank" rel="external noopener" data-custom-whatsapp>${icon('whatsapp')} ${copy.messageRomic}</a><details class="customizer-details"><summary>${copy.detailsLabel}</summary><div><p class="customizer-note">${copy.customNote}</p><p class="customizer-visual-note">${copy.customVisual}</p></div></details></div></div>`;
+    <p class="customizer-sale-note" data-custom-sale-note ${novemberIsActive() ? '' : 'hidden'}>${isHebrew ? `${novemberOffer()?.percent}% הנחה גם על עיצוב אישי · עד ${winterIsActive() ? '31.1.2027' : '08.11.2026'}` : `${novemberOffer()?.percent}% off custom designs too · Through ${winterIsActive() ? '31.1.2027' : '08.11.2026'}`}</p><p class="customizer-extras">${copy.extraNote}</p><a class="button button-light customizer-cta" href="${whatsappBase}" target="_blank" rel="external noopener" data-custom-whatsapp>${icon('whatsapp')} ${copy.messageRomic}</a><details class="customizer-details"><summary>${copy.detailsLabel}</summary><div><p class="customizer-note">${copy.customNote}</p><p class="customizer-visual-note">${copy.customVisual}</p></div></details></div></div>`;
   const image = root.querySelector('[data-custom-image]'), live = root.querySelector('[data-custom-live]'), price = root.querySelector('[data-custom-price]'), size = root.querySelector('[data-custom-size]'), modelOptions = root.querySelector('[data-model-options]'), colorOptions = root.querySelector('[data-color-options]');
   const cta = root.querySelector('[data-custom-whatsapp]');
   let customWhatsappMessage = '';
@@ -1350,7 +1347,7 @@ function renderCustomizer() {
     const coupon = activeCoupon();
     const finalPrice = currentPrice(selectedModel, true);
     const pricing = isHebrew ? `מחיר בסיס ${formatPrice(finalPrice)}. תוספות יתומחרו בנפרד.` : `Base price ${formatPrice(finalPrice)}. Extras are priced separately.`;
-    const offer = coupon?.custom ? ` ${coupon.automatic ? (blackIsActive() ? 'BLACK FRIDAY' : isHebrew ? 'מבצע נובמבר' : 'November Sale') : `${isHebrew ? 'קוד קופון' : 'Coupon'} ${coupon.code}`} · ${coupon.percent}%` : '';
+    const offer = coupon?.custom ? ` ${coupon.automatic ? (winterIsActive() ? (isHebrew ? 'הנחה' : 'Sale') : isHebrew ? 'מבצע נובמבר' : 'November Sale') : `${isHebrew ? 'קוד קופון' : 'Coupon'} ${coupon.code}`} · ${coupon.percent}%` : '';
     customWhatsappMessage = `${message} ${pricing}${offer}`;
     cta.href = whatsappUrl(customWhatsappMessage);
     root.dataset.selectedModel = selectedModel.id;
@@ -1799,6 +1796,7 @@ function renderProduct() {
     selected=baseProduct.variants.find(v=>v.id===button.dataset.color);
     product={...baseProduct,image:selected.image,gallery:selected.gallery};gallery=selected.gallery;
     const url=new URL(location.href);url.searchParams.set('color',selected.id);history.replaceState(null,'',url);
+    updateContact();
     main.querySelector('[data-chosen-color]').textContent=isHebrew?selected.he:selected.en;
     main.querySelectorAll('[data-color]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
     main.querySelectorAll('[data-open-bag-after-add]').forEach(b=>b.dataset.addToBag=`${baseProduct.id}:${selected.id}`);
@@ -1824,6 +1822,7 @@ function renderDocument() {
 
 document.addEventListener('DOMContentLoaded', () => {
   enableLanguageSwitching();
+  installContact();
   const page = document.body.dataset.page;
   if (page === 'home') renderHome();
   if (page === 'product') renderProduct();
@@ -1858,3 +1857,41 @@ window.addEventListener('pageshow', (event) => {
   }
 });
 
+
+function updateContact() {
+  const link = document.querySelector('.romic-contact');
+  const params = new URLSearchParams(location.search);
+  const id = params.get('id') || location.pathname.match(/\/product-([a-z0-9-]+)\.html$/i)?.[1];
+  const bag = document.body.dataset.page === 'product' && ROMIC_PRODUCTS.find(p => p.id === id);
+  const color = bag?.variants?.find(v => v.id === params.get('color')) || bag?.variants?.[0];
+  const name = bag ? bag.name + (color ? ' בצבע ' + color.he : '') : 'באתר ROMIC';
+  link.href = whatsappBase + '?text=' + encodeURIComponent('היי, יש לי שאלה על תיק ' + name);
+  link.setAttribute('aria-label', isHebrew ? 'שליחת שאלה בוואטסאפ' : 'Ask a question on WhatsApp');
+  document.querySelectorAll('[data-language-link]').forEach(a => a.href = localeUrl(a.dataset.languageLink));
+}
+function installContact() {
+  document.body.insertAdjacentHTML('beforeend', '<a class="romic-contact" target="_blank" rel="noopener noreferrer">' + icon('whatsapp') + '</a>');
+  updateContact();
+  const link = document.querySelector('.romic-contact');
+  let queued = false;
+  function position() {
+    queued = false;
+    const bar = document.querySelector('.product-buy-bar')?.getBoundingClientRect();
+    let bottom = bar?.height ? Math.min(innerHeight, bar.top) : innerHeight;
+    const x = 32;
+    for (let i=0; i<6; i++) {
+      const y = bottom - 34;
+      const hit = [x-18,x,x+18].flatMap(px => [y-18,y,y+18].map(py =>
+        document.elementsFromPoint(px,py).find(node => !link.contains(node))?.closest('button,a,input,summary,.product-buy-bar,.collection-tools,.product-actions,.cart-dialog,.mobile-menu,.faq-item,h1,h2,h3,p,.price,fieldset,li')
+      )).find(el => el && el !== link && el.getBoundingClientRect().height < 145);
+      if (!hit || hit.getBoundingClientRect().top < innerHeight * .45) break;
+      bottom = hit.getBoundingClientRect().top;
+    }
+    link.style.setProperty('--lift', (innerHeight-bottom)+'px');
+  }
+  function schedule() { if (!queued) { queued=true; requestAnimationFrame(position); } }
+  addEventListener('scroll',schedule,{passive:true});
+  addEventListener('resize',schedule);
+  new ResizeObserver(schedule).observe(document.body);
+  schedule();
+}

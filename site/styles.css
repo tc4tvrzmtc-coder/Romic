@@ -888,3 +888,5 @@ html[lang=en] .collection .product-card-color{direction:ltr}
 .checkout-copy-status:empty {
   display: none;
 }
+.romic-contact{position:fixed;left:10px;bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--lift,0px)));z-index:95;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#087c50;color:white;box-shadow:0 2px 9px #0003}
+.romic-contact .icon{width:29px;height:29px}
